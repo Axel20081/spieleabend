@@ -38,7 +38,8 @@ input{font:inherit;font-size:17px;border:3px solid var(--line);border-radius:14p
 .tile svg{width:72px;height:72px}
 .t-quiz{background:var(--blue);color:#fff}.t-spy{background:#1d1a14;color:#ffd23f}.t-word{background:var(--pink);color:#fff}.t-est{background:var(--orange);color:#1d1a14}.t-who{background:#fff;color:#1d1a14}.t-online{background:#00b3c7;color:#1d1a14}.t-blue2{background:#1d1a14;color:#fff}.t-est2{background:#fff;color:#1d1a14}.t-word2{background:var(--blue);color:#fff}
 .go{background:#21c46b!important;color:#fff}.slf{display:grid;gap:8px;text-align:left;margin:14px 0}.slf label{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;font-weight:700}
-.tap{width:100%;min-height:220px;font-family:'Lilita One';font-size:clamp(34px,8vw,56px);font-weight:400}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pad{min-height:120px;opacity:.55;touch-action:manipulation}.pad.lit{opacity:1;transform:scale(1.04)}
+.tap{touch-action:manipulation;user-select:none;-webkit-user-select:none;width:100%;min-height:220px;font-family:'Lilita One';font-size:clamp(34px,8vw,56px);font-weight:400}
 .me{outline:4px solid var(--pink)}.sel{background:var(--pink)!important;color:#fff}
 :root[data-theme=dark] .t-spy,.dk .t-spy{border-color:#ffd23f}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
@@ -387,7 +388,8 @@ const curG=()=>ON.G||hostInfo()?.g||null;
 const nm=(G,peer)=>esc(String((G.names&&G.names[peer])||'Jemand').slice(0,16));
 const isMine=peer=>{const m=meP();return m&&m.peer===peer};
 const myPeer=()=>meP()?.peer||'';
-const stepKey=G=>G.type==='same'&&G.phase==='q'?'s'+G.qn:G.type==='slf'&&G.phase==='q'?'l'+G.qn:G.type==='react'&&G.phase==='q'?'r'+G.qn:G.type==='quiz'&&G.phase==='q'?'q'+G.qn:G.type==='est'&&G.phase==='q'?'e'+G.qn:G.type==='word'&&G.phase==='ready'?'g'+G.tn:G.type==='word'&&G.phase==='play'?'w'+G.wn:G.type==='maj'&&G.phase==='vote'?'m'+G.cn:G.type==='spy'&&G.phase==='vote'?'v':G.type==='who'&&G.phase==='vote'?'c'+G.cn:null;
+const MG=['tap','math','simon','ws','rps','low'];
+const stepKey=G=>MG.includes(G.type)&&G.phase==='q'?'x'+G.qn:G.type==='same'&&G.phase==='q'?'s'+G.qn:G.type==='slf'&&G.phase==='q'?'l'+G.qn:G.type==='react'&&G.phase==='q'?'r'+G.qn:G.type==='quiz'&&G.phase==='q'?'q'+G.qn:G.type==='est'&&G.phase==='q'?'e'+G.qn:G.type==='word'&&G.phase==='ready'?'g'+G.tn:G.type==='word'&&G.phase==='play'?'w'+G.wn:G.type==='maj'&&G.phase==='vote'?'m'+G.cn:G.type==='spy'&&G.phase==='vote'?'v':G.type==='who'&&G.phase==='vote'?'c'+G.cn:null;
 const joined=()=>!!(meP()?.presence?.name);
 const pres=patch=>{if(ON.room)ON.room.presence(patch).catch(()=>{})};
 const push=()=>{pres({game:ON.G});render()};
@@ -399,6 +401,7 @@ function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=
   if(!k)continue;const a=p.sameTab?ON.act:p.presence.act;if(!a||a.g!==G.id||a.k!==k)continue;
   if(G.type==='quiz'){if(!(p.peer in G.ans)&&Number.isInteger(a.v)&&a.v>=0&&a.v<4){G.ans[p.peer]=a.v;G.ord.push(p.peer);ch=true}}
   else if(G.type==='same'){if(!(p.peer in G.ans)&&typeof a.v==='string'){G.ans[p.peer]=a.v.slice(0,24);ch=true}}
+  else if(MG.includes(G.type)){if(!(p.peer in G.ans)){const v=a.v,ok=G.type==='rps'?['r','p','s'].includes(v):G.type==='low'?Number.isInteger(v)&&v>=1&&v<=10:typeof v==='number'&&isFinite(v)&&v>=0;if(ok){G.ans[p.peer]=v;G.ord.push(p.peer);ch=true}}}
   else if(G.type==='react'){if(!(p.peer in G.ans)&&typeof a.v==='number'&&isFinite(a.v)){G.ans[p.peer]=Math.round(a.v);ch=true}}
   else if(G.type==='slf'){if(!(p.peer in G.ans)&&Array.isArray(a.v)){G.ans[p.peer]=SLFC.map((_,i)=>String(a.v[i]||'').slice(0,24));ch=true;if(!G.stop){G.stop=p.peer;const left=(ON.hostEnd-Date.now())/1000;if(left>15){G.tk++;G.dur=15;ON.hostEnd=Date.now()+15000}}}}
   else if(G.type==='est'){if(!(p.peer in G.ans)&&typeof a.v==='number'&&isFinite(a.v)){G.ans[p.peer]=a.v;ch=true}}
@@ -409,6 +412,7 @@ function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=
  if(G.type==='quiz'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){quizReveal();ch=true}
  if(G.type==='est'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){estReveal();ch=true}
  if(G.type==='same'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){sameReveal();ch=true}
+ if(MG.includes(G.type)&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){mgReveal();ch=true}
  if(G.type==='react'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){reactReveal();ch=true}
  if(G.type==='slf'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){slfReveal();ch=true}
  if(ch)push()}
@@ -419,6 +423,7 @@ function hostStart(type){const ps=players(),G={t:Date.now(),id:Math.random().toS
  if(type==='tf'){G.type='quiz';G.sub='tf';ON.deck=fresh('tf',TF,t=>t[0],ON.qn).map(([t,w,n])=>['Wahr oder falsch',[t,w?'Wahr':'Falsch',w?'Falsch':'Wahr'],n||TFN[t]||'']);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
  if(type==='same'){ON.deck=fresh('same',SAME,x=>x,ON.qn);G.total=Math.min(ON.qn,ON.deck.length);G.qn=0;G.sc={};sameQ()}
  if(type==='slf'){G.total=3;G.qn=0;G.sc={};ON.letters=shuf(SLFL.split(''));slfQ()}
+ if(MG.includes(type)){G.total=['tap','math','simon'].includes(type)?3:type==='ws'?ON.qn:5;G.qn=0;G.sc={};if(type==='ws')ON.deck=fresh('ws',WORDS.filter(w=>/^[A-Za-zÄÖÜäöüß]{4,9}$/.test(w)),x=>x,G.total);mgQ()}
  if(type==='react'){G.total=5;G.qn=0;G.sc={};reactQ()}
  if(type==='est'){ON.deck=fresh('est',EST.map((q,i)=>[q,EV[i]]),x=>x[0][0],ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};estQ()}
  if(type==='maj'){ON.deck=fresh('maj',MAJ,x=>x.join('|'));G.cn=0;G.card=ON.deck[0];seen('maj',G.card.join('|'));G.phase='vote';G.votes={};G.sc={}}
@@ -435,6 +440,13 @@ function slfReveal(){const G=ON.G;G.phase='r';const L=norm(G.letter);
  SLFC.forEach((_,ci)=>{const c={};for(const a of Object.values(G.ans)){const k=norm(a[ci]||'');if(k&&k[0]===L[0])c[k]=(c[k]||0)+1}
   for(const [p,a] of Object.entries(G.ans)){const k=norm(a[ci]||'');const pts=k&&k[0]===L[0]?(c[k]>1?5:10):0;(G.pts[p]=G.pts[p]||[])[ci]=pts}});
  for(const [p,a] of Object.entries(G.pts)){const sum=a.reduce((x,y)=>x+(y||0),0);G.gain=G.gain||{};G.sc[p]=(G.sc[p]||0)+sum}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
+function mgQ(){const G=ON.G;G.ans={};G.ord=[];G.gain={};G.phase='q';if(G.type==='ws'){const w=ON.deck[G.qn%ON.deck.length].toUpperCase();let sc=w;for(let i=0;i<9&&sc===w;i++)sc=shuf(w.split('')).join('');G.word=w;G.scr=sc}}
+function mgReveal(){const G=ON.G;G.phase='r';const A=Object.entries(G.ans),PTS=[10,6,3,1];
+ if(['tap','math','simon'].includes(G.type)){const vals=[...new Set(A.map(x=>x[1]))].sort((a,b)=>b-a);for(const [p,v] of A)G.gain[p]=v>0?PTS[vals.indexOf(v)]||0:0}
+ if(G.type==='ws'){G.ord.forEach((p,i)=>G.gain[p]=PTS[i]||1)}
+ if(G.type==='rps'){const beat={r:'s',s:'p',p:'r'};for(const [p,v] of A)G.gain[p]=A.filter(([q,w])=>q!==p&&beat[v]===w).length*3}
+ if(G.type==='low'){const c={};A.forEach(([,v])=>c[v]=(c[v]||0)+1);const u=Object.keys(c).filter(k=>c[k]===1).map(Number);G.win=u.length?Math.min(...u):0;for(const [p,v] of A)G.gain[p]=v===G.win?10:0}
+ for(const [p,g] of Object.entries(G.gain))G.sc[p]=(G.sc[p]||0)+g;for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
 function reactQ(){const G=ON.G;G.ans={};G.gain={};G.delay=1500+Math.random()*3500|0;G.phase='q'}
 function reactReveal(){const G=ON.G;G.phase='r';const ok=Object.entries(G.ans).filter(x=>x[1]>0);const best=ok.length?Math.min(...ok.map(x=>x[1])):0;
  for(const [p,v] of Object.entries(G.ans)){const pts=v>0&&v===best?10:0;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
@@ -477,8 +489,8 @@ V.online=()=>{const t=bar('Online spielen');
  <div class="games" style="text-align:left">${OG.map(([id,name,desc,min])=>`<button class="tile t-${OCL[id]}" data-act="oStart" data-v="${id}" ${n<min?'disabled':''} style="grid-template-columns:56px minmax(0,1fr);min-height:110px">${ICON[OIC[id]||id]}<span><h3>${name}</h3><p>${desc}</p><small>${n<min?`Braucht mindestens ${min} Leute`:'Antippen zum Starten'}</small></span></button>`).join('')}</div>
  <p class="note">Wer ein Spiel startet, leitet es. Die anderen sehen es sofort auf ihrem Handy.</p></div>`};
 
-const OG=[['quiz','Quiz','Alle bekommen dieselbe Frage. Wer schnell und richtig antwortet, punktet.',1],['tf','Wahr oder falsch','Verrückte Fakten: stimmt das oder ist es Quatsch?',1],['same','Gleiche Gedanken','Alle schreiben ein Wort zum Thema. Punkte für jeden, der dasselbe denkt.',2],['slf','Stadt, Land, Fluss','Ein Buchstabe, sechs Kategorien. Wer zuerst fertig ist, stoppt die Runde.',2],['react','Reaktionstest','Sobald es grün wird: tippen! Der Schnellste gewinnt.',2],['est','Schätz mal','Jeder tippt seine Schätzung ein. Wer am nächsten dran ist, kriegt die Punkte.',1],['word','Begriffe-Rennen','Einer sieht das Wort und erklärt, spielt vor oder zeichnet. Die anderen raten.',2],['maj','Entweder oder','Pizza oder Burger? Wer wie die Mehrheit stimmt, bekommt einen Punkt.',2],['who','Wer würde eher …','Geheim abstimmen, wer am ehesten so etwas tun würde.',2],['spy','Wer ist der Spion?','Alle kennen das geheime Wort, nur der Spion nicht.',3]];
-const OCL={quiz:'quiz',tf:'blue2',same:'word',slf:'est',react:'spy',est:'est2',word:'word2',maj:'online',who:'who',spy:'spy'},OIC={tf:'quiz',same:'who',slf:'word',react:'est',maj:'online'};
+const OG=[['quiz','Quiz','Alle bekommen dieselbe Frage. Wer schnell und richtig antwortet, punktet.',1],['tf','Wahr oder falsch','Verrückte Fakten: stimmt das oder ist es Quatsch?',1],['same','Gleiche Gedanken','Alle schreiben ein Wort zum Thema. Punkte für jeden, der dasselbe denkt.',2],['slf','Stadt, Land, Fluss','Ein Buchstabe, sechs Kategorien. Wer zuerst fertig ist, stoppt die Runde.',2],['react','Reaktionstest','Sobald es grün wird: tippen! Der Schnellste gewinnt.',2],['est','Schätz mal','Jeder tippt seine Schätzung ein. Wer am nächsten dran ist, kriegt die Punkte.',1],['word','Begriffe-Rennen','Einer sieht das Wort und erklärt, spielt vor oder zeichnet. Die anderen raten.',2],['maj','Entweder oder','Pizza oder Burger? Wer wie die Mehrheit stimmt, bekommt einen Punkt.',2],['who','Wer würde eher …','Geheim abstimmen, wer am ehesten so etwas tun würde.',2],['tap','Klick-Marathon','10 Sekunden so oft wie möglich tippen. Daumen bereit?',2],['ws','Wortsalat','Die Buchstaben sind durcheinander. Wer findet das Wort zuerst?',2],['simon','Farben merken','Merk dir die Farbfolge. Sie wird jedes Mal länger.',2],['math','Rechen-Sprint','30 Sekunden Kopfrechnen. Wer schafft die meisten Aufgaben?',2],['rps','Schere, Stein, Papier','Alle gegen alle, gleichzeitig. Jeder Sieg gibt Punkte.',2],['low','Kleinste Zahl','Wähle 1 bis 10. Die kleinste Zahl, die nur einer gewählt hat, gewinnt.',2],['spy','Wer ist der Spion?','Alle kennen das geheime Wort, nur der Spion nicht.',3]];
+const OCL={tap:'word2',ws:'quiz',simon:'online',math:'blue2',rps:'est',low:'who',quiz:'quiz',tf:'blue2',same:'word',slf:'est',react:'spy',est:'est2',word:'word2',maj:'online',who:'who',spy:'spy'},OIC={tap:'est',ws:'word',simon:'online',math:'quiz',rps:'who',low:'est',tf:'quiz',same:'who',slf:'word',react:'est',maj:'online'};
 function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)?ON.act.v:null,ps=players();
  if(G.type==='quiz'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span> <span class="lbl">${esc(G.cat)}</span>`;
   if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.sub||'quiz'}">Nochmal</button>${lobbyBtn}`)}</div>`}
@@ -491,7 +503,7 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
   if(G.phase==='vote')return `<div class="stage"><h2>Wer ist der Spion?</h2><p>Tippe auf deinen Verdächtigen.</p><div class="pick">${G.ps.filter(p=>p!==me).map(p=>`<button data-act="oVote" data-v="${esc(p)}" class="${mine===p?'sel':''}">${nm(G,p)}</button>`).join('')}</div><p class="hint">${Object.keys(G.votes).length} von ${G.ps.length} haben abgestimmt</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="reveal">Auflösen</button>`)}</div>`;
   const tl=tally(G),caught=tl.length&&G.spies.includes(tl[0][0])&&(tl.length<2||tl[1][1]<tl[0][1]);
   return `<div class="stage"><h2>${caught?'Erwischt!':'Der Spion gewinnt!'}</h2><div class="secret spy"><p>${G.spies.length>1?'Die Spione waren':'Der Spion war'}</p><div class="word">${G.spies.map(p=>nm(G,p)).join(' & ')}</div></div><p>Das Wort war <b>${esc(G.word)}</b>.</p><ol class="rank">${tl.map(([p,c])=>`<li><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${hostBtns(G,`<button class="pri" data-act="oStart" data-v="spy">Neue Runde</button>${lobbyBtn}`)}</div>`}
- const rk=G.type==='same'||G.type==='slf'||G.type==='react';
+ const rk=G.type==='same'||G.type==='slf'||G.type==='react'||MG.includes(G.type);
  if(rk&&G.phase==='end'){const so=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=so[0];return `<div class="stage"><h2>${!top?'Fertig!':so[1]&&so[1][1]===top[1]?'Unentschieden!':nm(G,top[0])+' gewinnt!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.type}">Nochmal</button>${lobbyBtn}`)}</div>`}
  const nextB=rk?hostBtns(G,`<button class="pri wide" data-act="oRkNext">${G.qn+1>=G.total?'Zum Ergebnis':'Weiter'}</button>${lobbyBtn}`):'',head2=`<span class="lbl">Runde ${G.qn+1} von ${G.total}</span>`,cnt=()=>`<p class="hint">${Object.keys(G.ans).length} von ${ps.length} sind fertig</p>`;
  if(G.type==='same'){
@@ -502,6 +514,19 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
   if(G.phase==='q'){const sent=G.ans[me]!=null||mine!=null;return `<div class="stage">${head2}<p style="margin:10px 0 0">Der Buchstabe ist</p><div class="word">${esc(G.letter)}</div>${timerHtml()}${G.stop?`<p class="err">${nm(G,G.stop)} ist fertig! Gleich ist Schluss.</p>`:''}${sent?'<p class="q" style="font-size:22px">Abgegeben! Warte auf die anderen.</p>':`<div class="slf">${SLFC.map((c,i)=>`<label>${c}<input id="slf${i}" maxlength="24" autocomplete="off" value="${esc((ON.slf&&ON.slf.k===G.id+G.qn&&ON.slf.v[i])||'')}"></label>`).join('')}</div><button class="pri wide" data-act="oSlf">Fertig!</button>`}${cnt()}</div>`}
   const pl=Object.keys(G.ans);
   return `<div class="stage">${head2}<h2 style="margin-top:12px">Buchstabe ${esc(G.letter)}</h2><p class="note">Einmalige Antwort: 10, doppelt: 5, falsch oder leer: 0. Schummler dürft ihr selbst auslachen.</p>${SLFC.map((c,ci)=>`<div class="box" style="text-align:left;padding:12px;margin:10px 0"><b>${c}</b><div class="got" style="justify-content:flex-start">${pl.map(p=>`<span class="${(G.pts[p]||[])[ci]?'':'s'}">${nm(G,p)}: ${esc(G.ans[p][ci]||'–')} +${(G.pts[p]||[])[ci]||0}</span>`).join('')}</div></div>`).join('')}${onRank(G,G.sc)}${nextB}</div>`}
+ if(MG.includes(G.type)&&G.phase==='q'){const sent=G.ans[me]!=null||mine!=null,k=G.id+G.qn;if(!ON.mg||ON.mg.k!==k)ON.mg={k,st:'ready',n:0,t0:performance.now()};const m=ON.mg,wait=`<p>Warte auf die anderen …</p>${cnt()}${ON.G?'<button data-act="oRkReveal">Auflösen</button>':''}`,start=(t)=>`<p>${t}</p><button class="pri wide" data-act="oMgStart">Start</button>`;let body='';
+  if(G.type==='tap')body=sent?`<p class="q">Du hast ${m.n} Mal getippt!</p>`:m.st==='play'?`${timerHtml()}<button class="tap go" data-act="oMgTap"><span id="tapn">${m.n}</span></button>`:start('Tippe 10 Sekunden lang so schnell du kannst auf den großen Knopf.');
+  if(G.type==='math')body=sent?`<p class="q">Du hast ${m.n} Aufgaben gelöst!</p>`:m.st==='play'?`${timerHtml()}<div class="q">${esc(m.q[0])}</div><div class="opts">${m.o.map(o=>`<button data-act="oMgAns" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p>Gelöst: <b>${m.n}</b>${m.bad?' · Falsch!':''}</p>`:start('30 Sekunden: Löse so viele Aufgaben wie möglich.');
+  if(G.type==='simon'){const C=[['#ff3d7f','Pink'],['#2747ff','Blau'],['#ffd23f','Gelb'],['#21c46b','Grün']];body=sent?`<p class="q">Du hast dir ${G.ans[me]??mine} Farben gemerkt!</p>`:m.st==='ready'?start('Schau dir an, welche Felder aufleuchten, und tippe sie danach in der gleichen Reihenfolge.'):`<p class="q" style="font-size:22px">${m.st==='show'?'Gut hinschauen …':'Jetzt du! ('+m.i+' von '+m.seq.length+')'}</p><div class="pads">${C.map(([c,l],i)=>`<button class="pad ${m.lit===i?'lit':''}" style="background:${c}" data-act="oMgPad" data-v="${i}" aria-label="${l}" ${m.st!=='input'?'disabled':''}></button>`).join('')}</div><p>Länge: <b>${m.seq.length}</b></p>`}
+  if(G.type==='ws')body=`<div class="word" style="letter-spacing:.12em">${esc(G.scr)}</div>`+(sent?`<p class="q">Richtig! Es war ${esc(G.word)}.</p>`:`<form id="wsf" class="row"><input id="wsguess" maxlength="12" placeholder="Das Wort" autocomplete="off" autocapitalize="characters"><button class="pri">Prüfen</button></form>${m.bad?'<p class="err">Leider nicht. Nochmal!</p>':''}`);
+  if(G.type==='rps'){const R=[['r','Stein'],['p','Papier'],['s','Schere']];body=`<p>Wähle heimlich. Jeder Sieg gegen einen anderen gibt 3 Punkte.</p><div class="opts">${R.map(([v,l])=>`<button data-act="oMgPick" data-v="${v}" class="${(G.ans[me]??mine)===v?'sel':''}" ${sent?'disabled':''}>${l}</button>`).join('')}</div>`}
+  if(G.type==='low')body=`<p>Wähle eine Zahl. Gewonnen hat die kleinste Zahl, die nur eine Person gewählt hat.</p><div class="pick">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button data-act="oMgPick" data-v="${v}" class="${(G.ans[me]??mine)===v?'sel':''}" ${sent?'disabled':''} style="min-width:56px">${v}</button>`).join('')}</div>`;
+  const ttl={tap:'Klick-Marathon',math:'Rechen-Sprint',simon:'Farben merken',ws:'Wortsalat',rps:'Schere, Stein, Papier',low:'Kleinste Zahl'}[G.type];
+  return `<div class="stage">${head2}<h2 style="margin-top:14px">${ttl}</h2>${body}${sent||['rps','low','ws'].includes(G.type)?(sent?wait:cnt()+(ON.G?'<button data-act="oRkReveal">Auflösen</button>':'')):''}</div>`}
+ if(MG.includes(G.type)){const RL={r:'Stein',p:'Papier',s:'Schere'},fv=v=>G.type==='rps'?RL[v]:G.type==='ws'?(v/1000).toFixed(1)+' Sek.':G.type==='tap'?v+' Mal':G.type==='math'?v+' gelöst':G.type==='simon'?v+' Farben':String(v);
+  const rows=G.type==='ws'?G.ord.map(p=>[p,G.ans[p]]):Object.entries(G.ans).sort((a,b)=>G.type==='low'?a[1]-b[1]:(b[1]>a[1]?1:b[1]<a[1]?-1:0));
+  const hd=G.type==='ws'?'Das Wort war '+esc(G.word):G.type==='low'?(G.win?'Die '+G.win+' gewinnt!':'Keine Zahl war einzigartig!'):'Ergebnis';
+  return `<div class="stage">${head2}<h2 style="margin-top:12px">${hd}</h2><ol class="rank">${rows.map(([p,v])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}: ${esc(fv(v))}</span><span>+${G.gain[p]||0}</span></li>`).join('')||'<li><span>Niemand</span><span>0</span></li>'}</ol><h3>Gesamtstand</h3>${onRank(G,G.sc)}${nextB}</div>`}
  if(G.type==='react'){
   if(G.phase==='q'){const sent=G.ans[me]!=null||mine!=null,k=G.id+G.qn;if(!ON.rx||ON.rx.k!==k)rxStart(k,G.delay);const r=ON.rx;
    return `<div class="stage">${head2}<p style="margin-top:12px">Tippe, sobald es grün wird. Zu früh tippen zählt nicht!</p>${sent?`<p class="q">${r.ms>0?'Deine Zeit: '+r.ms+' ms':'Zu früh getippt!'}</p><p>Warte auf die anderen …</p>`:r.st==='go'?'<button class="tap go" data-act="oTap">JETZT!</button>':'<button class="tap" data-act="oTap">Warte …</button>'}${cnt()}${ON.G?'<button data-act="oRkReveal">Auflösen</button>':''}</div>`}
@@ -529,6 +554,8 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
  const tl=tally(G);
  return `<div class="stage"><span class="lbl">Karte ${G.cn+1}</span><h2 style="margin-top:14px">Wer würde eher …</h2><div class="q">${esc(G.card)}</div><ol class="rank">${tl.map(([p,c])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${tl.length?`<p>${nm(G,tl[0][0])} muss erklären, warum!</p>`:''}${hostBtns(G,`<button class="pri wide" data-act="oNextCard">Nächste Karte</button>${lobbyBtn}`)}</div>`}
 
+function mathNext(){const m=ON.mg;m.q=genMath();m.o=shuf(m.q.slice(1))}
+function simonGrow(){const m=ON.mg;if(!m)return;m.seq.push(Math.random()*4|0);m.st='show';m.i=0;let j=0;const step=()=>{if(ON.mg!==m)return;if(j>=m.seq.length){m.lit=-1;m.st='input';render();return}m.lit=m.seq[j];render();setTimeout(()=>{if(ON.mg!==m)return;m.lit=-1;render();j++;setTimeout(step,220)},Math.max(260,520-m.seq.length*20))};setTimeout(step,500)}
 function rxStart(k,delay){if(ON.rx&&ON.rx.tm)clearTimeout(ON.rx.tm);const r={k,st:'wait',ms:0};ON.rx=r;r.tm=setTimeout(()=>{if(ON.rx!==r)return;r.st='go';r.t0=performance.now();render()},delay)}
 function slfSend(){const G=curG();if(!G)return;const v=SLFC.map((_,i)=>{const el=document.getElementById('slf'+i);return el?el.value.trim().slice(0,24):((ON.slf&&ON.slf.k===G.id+G.qn&&ON.slf.v[i])||'')});sendAct(stepKey(G),v);render()}
 const sendAct=(k,v)=>{const G=curG();if(!G)return;ON.act={g:G.id,k,v};pres({act:ON.act});if(ON.G)hostStep()};
@@ -581,7 +608,8 @@ setInterval(()=>{
  if(ON.G&&ON.G.type==='word'&&ON.G.phase==='play'&&Date.now()>ON.hostEnd){ON.G.phase='sum';push()}
  if(ON.G&&ON.G.type==='slf'&&ON.G.phase==='q'&&Date.now()>ON.hostEnd+4000){slfReveal();push()}
  if(S.view==='online'){const G=curG();if(G&&G.type==='slf'&&G.phase==='q'){const k=G.id+':l'+G.qn+'_'+G.tk;if(ON.ends[k]&&Date.now()>ON.ends[k]&&!(ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)))slfSend()}}
- let g=S.g;if(S.view==='online'){const G=curG();g=null;if(G&&((G.type==='quiz'&&G.phase==='q')||(G.type==='word'&&G.phase==='play')||(G.type==='slf'&&G.phase==='q'))){const k=G.type==='slf'?G.id+':l'+G.qn+'_'+G.tk:G.id+':'+G.type+(G.type==='word'?G.tn:G.qn);ON.ends[k]=ON.ends[k]||Date.now()+G.dur*1000;g={end:ON.ends[k],dur:G.dur,on:1}}}
+ if(ON.mg&&ON.mg.st==='play'&&ON.mg.end&&Date.now()>=ON.mg.end){const m=ON.mg,G=curG();m.st='done';if(G&&MG.includes(G.type)){sendAct(stepKey(G),m.n);render()}}
+ let g=S.g;if(S.view==='online'&&ON.mg&&ON.mg.st==='play'&&ON.mg.end){g={end:ON.mg.end,dur:ON.mg.dur,on:1}}else if(S.view==='online'){const G=curG();g=null;if(G&&((G.type==='quiz'&&G.phase==='q')||(G.type==='word'&&G.phase==='play')||(G.type==='slf'&&G.phase==='q'))){const k=G.type==='slf'?G.id+':l'+G.qn+'_'+G.tk:G.id+':'+G.type+(G.type==='word'?G.tn:G.qn);ON.ends[k]=ON.ends[k]||Date.now()+G.dur*1000;g={end:ON.ends[k],dur:G.dur,on:1}}}
  if(!g||!g.end)return;const left=Math.max(0,g.end-Date.now()),n=document.getElementById('tnum'),b=document.getElementById('tbar');
  if(n){const s=Math.ceil(left/1000);n.textContent=s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:s}
  if(b)b.style.width=(left/(g.dur*1000)*100)+'%';
@@ -600,8 +628,14 @@ oJoin(){netStart(false,ON.join);return 1},
 oJoinCode(){netStart(false,document.getElementById('ocode').value);return 1},
 oCopy(){const l=roomLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{ON.copied=1;render();setTimeout(()=>{ON.copied=0;render()},2000)}).catch(()=>{});return 1},
 oShare(){navigator.share({title:'Spieleabend',text:'Komm in meinen Spieleraum!',url:roomLink()}).catch(()=>{});return 1},
-oRkReveal(){const G=ON.G;if(G){if(G.type==='same')sameReveal();if(G.type==='react')reactReveal();push()}return 1},
-oRkNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;G.type==='same'?sameQ():G.type==='slf'?slfQ():reactQ()}ON.act=null;push();return 1},
+oMgStart(){const m=ON.mg,G=curG();if(!m||!G)return;if(G.type==='tap'){m.st='play';m.end=Date.now()+10000;m.dur=10}if(G.type==='math'){m.st='play';m.end=Date.now()+30000;m.dur=30;mathNext()}if(G.type==='simon'){m.seq=[];simonGrow()}},
+oMgTap(){const m=ON.mg;if(!m||m.st!=='play')return 1;m.n++;const el=document.getElementById('tapn');if(el)el.textContent=m.n;return 1},
+oMgAns(e){const m=ON.mg;if(!m||m.st!=='play')return 1;if(e.dataset.v===m.q[1]){m.n++;m.bad=0}else m.bad=1;mathNext()},
+oMgPad(e){const m=ON.mg,G=curG();if(!m||m.st!=='input')return 1;const v=+e.dataset.v;m.lit=v;setTimeout(()=>{if(ON.mg===m&&m.lit===v){m.lit=-1;render()}},180);
+ if(m.seq[m.i]!==v){m.st='done';sendAct(stepKey(G),m.seq.length-1)}else if(++m.i>=m.seq.length){m.st='show';setTimeout(()=>simonGrow(),600)}},
+oMgPick(e){const G=curG();const v=G.type==='low'?+e.dataset.v:e.dataset.v;sendAct(stepKey(G),v)},
+oRkReveal(){const G=ON.G;if(G){if(MG.includes(G.type))mgReveal();if(G.type==='same')sameReveal();if(G.type==='react')reactReveal();push()}return 1},
+oRkNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;MG.includes(G.type)?mgQ():G.type==='same'?sameQ():G.type==='slf'?slfQ():reactQ()}ON.act=null;push();return 1},
 oSlf(){slfSend();return 1},
 oTap(){const G=curG(),r=ON.rx;if(!G||!r||r.done)return 1;r.done=1;clearTimeout(r.tm);r.ms=r.st==='go'?Math.max(1,Math.round(performance.now()-r.t0)):-1;sendAct(stepKey(G),r.ms);render();return 1},
 oEstReveal(){if(ON.G){estReveal();push()}return 1},
@@ -648,7 +682,7 @@ whoNext(){S.g.i++}
 let lastK='';function render(){const G=S.view==='online'?curG():null,k=S.view+'|'+(S.g?.phase||'')+(S.g?.i??'')+'|'+(G?G.id+G.phase+(G.qn??G.cn??''):'');const f=document.activeElement?.id,fv=document.activeElement?.value;app.innerHTML=(V[S.view]||V.home)();if(k!==lastK){lastK=k;try{scrollTo(0,0)}catch(e){}}else if(f){const el=document.getElementById(f);if(el){if(el.tagName==='INPUT'&&fv!=null)el.value=fv;el.focus()}}window.claude?.hot?.snapshot?.(()=>S)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f&&!f(b))render()});
 document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('slf')){const G=curG();if(!G)return;const k=G.id+G.qn;if(!ON.slf||ON.slf.k!==k)ON.slf={k,v:[]};ON.slf.v[+t.id.slice(3)]=t.value}});
-document.addEventListener('submit',e=>{if(e.target.id==='samef'){e.preventDefault();const v=document.getElementById('sguess').value.trim().slice(0,24);if(v){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='estf'){e.preventDefault();const raw=document.getElementById('eguess').value.trim().replace(/\s|\.(?=\d{3}(\D|$))/g,'').replace(',','.'),v=parseFloat(raw);if(isFinite(v)){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='onf'){e.preventDefault();const v=document.getElementById('oname').value.trim().slice(0,16);if(v){ON.name=v;try{localStorage.setItem('spieleabend-name',v)}catch(x){}joinRoom();render()}return}if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('pname'),v=inp.value.trim().slice(0,16);if(v&&S.players.length<12){S.players.push(v);S.opt.teams=null;saveP();render();document.getElementById('pname').focus()}});
+document.addEventListener('submit',e=>{if(e.target.id==='wsf'){e.preventDefault();const G=curG(),m=ON.mg,v=document.getElementById('wsguess').value;if(G&&m){if(norm(v)===norm(G.word)){sendAct(stepKey(G),Math.round(performance.now()-m.t0))}else{m.bad=1}render();const el=document.getElementById('wsguess');el&&el.focus()}return}if(e.target.id==='samef'){e.preventDefault();const v=document.getElementById('sguess').value.trim().slice(0,24);if(v){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='estf'){e.preventDefault();const raw=document.getElementById('eguess').value.trim().replace(/\s|\.(?=\d{3}(\D|$))/g,'').replace(',','.'),v=parseFloat(raw);if(isFinite(v)){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='onf'){e.preventDefault();const v=document.getElementById('oname').value.trim().slice(0,16);if(v){ON.name=v;try{localStorage.setItem('spieleabend-name',v)}catch(x){}joinRoom();render()}return}if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('pname'),v=inp.value.trim().slice(0,16);if(v&&S.players.length<12){S.players.push(v);S.opt.teams=null;saveP();render();document.getElementById('pname').focus()}});
 
 const start=d=>{if(d&&d.view&&d.opt)S=d;if(S.view==='online')S.view='home';const h=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{4}$/.test(h)){ON.join=h;S.view='online'}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
