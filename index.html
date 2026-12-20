@@ -88,6 +88,7 @@ input{font:inherit;font-size:17px;border:3px solid var(--line);border-radius:14p
 <body>
 <main id="app"><h1>Spieleabend</h1></main>
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -493,7 +494,7 @@ const OG=[['quiz','Quiz','Alle bekommen dieselbe Frage. Wer schnell und richtig 
 const OCL={tap:'word2',ws:'quiz',simon:'online',math:'blue2',rps:'est',low:'who',quiz:'quiz',tf:'blue2',same:'word',slf:'est',react:'spy',est:'est2',word:'word2',maj:'online',who:'who',spy:'spy'},OIC={tap:'est',ws:'word',simon:'online',math:'quiz',rps:'who',low:'est',tf:'quiz',same:'who',slf:'word',react:'est',maj:'online'};
 function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)?ON.act.v:null,ps=players();
  if(G.type==='quiz'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span> <span class="lbl">${esc(G.cat)}</span>`;
-  if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.sub||'quiz'}">Nochmal</button>${lobbyBtn}`)}</div>`}
+  if(G.phase==='end'){const so=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=so[0];return `<div class="stage"><h2>${!top?'Fertig!':so[1]&&so[1][1]===top[1]?'Unentschieden!':nm(G,top[0])+' gewinnt!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.sub||'quiz'}">Nochmal</button>${lobbyBtn}`)}</div>`}
   if(G.phase==='q'){const done=Object.keys(G.ans).length;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${timerHtml()}<div class="opts">${G.opts.map((o,i)=>`<button data-act="oAns" data-i="${i}" class="${mine===i?'sel':''}" ${mine!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div><p class="hint">${mine!=null?'Antwort gesendet. ':''}${done} von ${ps.length} haben geantwortet</p>${ON.G?`<button data-act="oReveal">Auflösen</button>`:''}</div>`}
   const myI=G.ans[me],g=G.gain[me]||0;
   return `<div class="stage">${head}<h2 style="margin-top:12px">${myI==null?'Keine Antwort':g?`Richtig! +${g}`:'Leider falsch'}</h2><div class="q">${esc(G.q)}</div><div class="opts">${G.opts.map((o,i)=>`<button tabindex="-1" class="${i===G.ri?'ok':i===myI?'no':''}">${esc(o)}</button>`).join('')}</div>${G.note?`<div class="secret" style="padding:14px;margin:14px 0 0">${esc(G.note)}</div>`:''}<p class="note">Schnellste richtige Antwort: +15, sonst +10.</p>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri wide" data-act="oNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
@@ -533,7 +534,7 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
   const rows=Object.entries(G.ans).sort((a,b)=>(a[1]>0?a[1]:1e9)-(b[1]>0?b[1]:1e9));
   return `<div class="stage">${head2}<h2 style="margin-top:12px">Ergebnis</h2><ol class="rank">${rows.map(([p,v])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}</span><span>${v>0?v+' ms':'zu früh'}</span></li>`).join('')}</ol><h3>Gesamtstand</h3>${onRank(G,G.sc)}${nextB}</div>`}
  if(G.type==='est'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span>`;
-  if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' schätzt am besten!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="est">Nochmal</button>${lobbyBtn}`)}</div>`}
+  if(G.phase==='end'){const so=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=so[0];return `<div class="stage"><h2>${!top?'Fertig!':so[1]&&so[1][1]===top[1]?'Unentschieden!':nm(G,top[0])+' schätzt am besten!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="est">Nochmal</button>${lobbyBtn}`)}</div>`}
   if(G.phase==='q'){const done=Object.keys(G.ans).length,sent=G.ans[me]!=null||mine!=null;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${sent?`<p class="q" style="font-size:20px">Deine Schätzung: ${esc(fmt(G.ans[me]??mine))}</p>`:`<form id="estf" class="row"><input id="eguess" type="text" inputmode="decimal" placeholder="Deine Zahl" autocomplete="off"><button class="pri">Senden</button></form>`}<p class="hint">${done} von ${ps.length} haben geschätzt</p>${ON.G?`<button data-act="oEstReveal">Auflösen</button>`:''}</div>`}
   const rows=Object.entries(G.ans).sort((a,b)=>Math.abs(a[1]-G.val)-Math.abs(b[1]-G.val));
   return `<div class="stage">${head}<div class="q">${esc(G.q)}</div><div class="secret"><div class="word">${esc(G.a)}</div>${G.note?`<p>${esc(G.note)}</p>`:''}</div><ol class="rank">${rows.map(([p,x])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}: ${esc(fmt(x))}</span><span>+${G.gain[p]||0}</span></li>`).join('')||'<li><span>Keiner hat geschätzt</span><span>0</span></li>'}</ol>${hostBtns(G,`<button class="pri wide" data-act="oEstNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
