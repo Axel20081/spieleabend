@@ -36,7 +36,9 @@ input{font:inherit;font-size:17px;border:3px solid var(--line);border-radius:14p
 .tile p{margin:4px 0 0;font-weight:400;font-size:15px}
 .tile small{display:block;margin-top:6px;font-size:13px;opacity:.8}
 .tile svg{width:72px;height:72px}
-.t-quiz{background:var(--blue);color:#fff}.t-spy{background:#1d1a14;color:#ffd23f}.t-word{background:var(--pink);color:#fff}.t-est{background:var(--orange);color:#1d1a14}.t-who{background:#fff;color:#1d1a14}.t-online{background:#00b3c7;color:#1d1a14}
+.t-quiz{background:var(--blue);color:#fff}.t-spy{background:#1d1a14;color:#ffd23f}.t-word{background:var(--pink);color:#fff}.t-est{background:var(--orange);color:#1d1a14}.t-who{background:#fff;color:#1d1a14}.t-online{background:#00b3c7;color:#1d1a14}.t-blue2{background:#1d1a14;color:#fff}.t-est2{background:#fff;color:#1d1a14}.t-word2{background:var(--blue);color:#fff}
+.go{background:#21c46b!important;color:#fff}.slf{display:grid;gap:8px;text-align:left;margin:14px 0}.slf label{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;font-weight:700}
+.tap{width:100%;min-height:220px;font-family:'Lilita One';font-size:clamp(34px,8vw,56px);font-weight:400}
 .me{outline:4px solid var(--pink)}.sel{background:var(--pink)!important;color:#fff}
 :root[data-theme=dark] .t-spy,.dk .t-spy{border-color:#ffd23f}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
@@ -217,6 +219,9 @@ const EST=[
 /* Zahlenwerte für Schätz mal online: [Wert, Einheit falls nicht in der Frage] */
 const EV=[[330],[27],[88],[2007],[11000],[32],[384400],[1969],[83,'in Millionen'],[40075],[8849],[1998],[8,'in Minuten'],[11],[54],[206],[5,'in Litern'],[7000],[21000],[11.8,'in Millionen'],[5,'Anzahl Herzpaare'],[122],[14,'in Stunden'],[650]];
 const MAJ=[['Pizza','Burger'],['Strand','Berge'],['Hund','Katze'],['Sommer','Winter'],['Kaffee','Tee'],['Serie auf dem Sofa','Kino'],['Früh aufstehen','Lange aufbleiben'],['Fliegen können','Unsichtbar sein'],['Süß','Salzig'],['Stadt','Land'],['Party','Gemütlicher Abend'],['Nie wieder Musik','Nie wieder Filme'],['Zeitreise in die Vergangenheit','Zeitreise in die Zukunft'],['Immer 10 Minuten zu spät','Immer 20 Minuten zu früh'],['Morgens duschen','Abends duschen'],['Fritten mit Ketchup','Fritten mit Mayo'],['Schreiben','Anrufen'],['Ein Jahr ohne Handy','Ein Jahr ohne Süßes'],['Achterbahn','Riesenrad'],['Gedanken lesen','Teleportieren'],['Schokolade','Chips'],['Reich und unbekannt','Berühmt und pleite'],['Zelten','Hotel'],['Fußball schauen','Selbst spielen'],['Frühstück','Abendessen'],['Nur noch flüstern','Nur noch schreien'],['Zombie-Apokalypse','Alien-Invasion'],['Weihnachten','Geburtstag'],['Eis im Winter','Suppe im Sommer'],['Mit Haien schwimmen','Mit Spinnen schlafen'],['Bus','Fahrrad'],['Konzert','Festival'],['Nie mehr frieren','Nie mehr schwitzen'],['Für immer 16','Für immer 30'],['Ein Drache als Haustier','Ein Einhorn als Haustier']];
+const TF=[['Ein Oktopus hat drei Herzen.',1],['Die Chinesische Mauer ist vom Mond aus mit bloßem Auge zu sehen.',0],['Bananen sind botanisch gesehen Beeren.',1],['Erdbeeren sind botanisch gesehen Beeren.',0],['Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.',1],['Goldfische haben nur ein Gedächtnis von drei Sekunden.',0],['Der Eiffelturm wird im Sommer durch die Hitze ein paar Zentimeter größer.',1],['Ein Blitz schlägt nie zweimal an derselben Stelle ein.',0],['Echter Honig kann Tausende Jahre haltbar sein.',1],['Menschen nutzen nur 10 Prozent ihres Gehirns.',0],['Haie gab es schon vor den ersten Bäumen.',1],['Australien ist breiter als der Mond.',1],['Fledermäuse sind blind.',0],['Tomaten sind botanisch gesehen Früchte.',1],['Das Nationaltier von Schottland ist das Einhorn.',1],['Belgien hat drei Amtssprachen.',1],['Pinguine leben am Nordpol.',0],['Ein Jahr auf dem Mars dauert länger als ein Jahr auf der Erde.',1],['Kamele speichern Wasser in ihren Höckern.',0],['Elefanten können nicht springen.',1],['Diamanten bestehen aus Kohlenstoff.',1],['Spinnen sind Insekten.',0],['Wale sind Fische.',0],['Die Sonne ist ein Stern.',1],['Der Rhein fließt durch Belgien.',0],['Auf dem Mount Everest kocht Wasser schon unter 100 Grad.',1],['Einstein bekam den Nobelpreis für die Relativitätstheorie.',0],['Die Freiheitsstatue war ein Geschenk aus Frankreich.',1],['Bei Seepferdchen bekommen die Männchen die Babys.',1],['Wikinger trugen Helme mit Hörnern.',0],['Ameisen können ein Vielfaches ihres eigenen Gewichts tragen.',1],['Napoleon war für seine Zeit außergewöhnlich klein.',0],['Ein Marathon ist 42,195 Kilometer lang.',1],['Gold ist bei Raumtemperatur flüssig.',0],['Der Pazifik ist der größte Ozean der Erde.',1],['Hühner stammen von Dinosauriern ab.',1],['Ein Schaltjahr hat 365 Tage.',0],['Kiwis (die Vögel) können nicht fliegen.',1]];
+const SAME=['Etwas Gelbes','Ein Tier mit vier Beinen','Eine Pizzasorte','Ein Land in Europa','Etwas, das man am Strand findet','Ein Superheld','Eine Farbe','Ein Getränk','Etwas im Kühlschrank','Ein Beruf','Eine Sportart','Ein Musikinstrument','Ein Obst','Etwas, das man im Winter braucht','Ein Disney-Film','Ein Körperteil','Etwas Rundes','Eine Stadt in Belgien','Ein Haustier','Etwas für die Schule','Ein Gemüse','Ein Fahrzeug','Etwas Süßes','Ein Wochentag','Etwas, das laut ist','Ein Videospiel','Etwas in der Küche','Ein Märchen','Eine Automarke','Etwas, wovor viele Angst haben','Ein Eissorte','Etwas, das man im Bad findet','Ein Wort, das mit Z anfängt','Etwas Grünes','Ein Planet'];
+const SLFC=['Stadt','Land','Fluss','Tier','Name','Beruf'],SLFL='ABDEFGHIKLMNOPRSTUW';
 const SPY={
 'Orte':['Strand','Krankenhaus','Schule','Flughafen','Kino','Supermarkt','Zoo','Schwimmbad','Bahnhof','Restaurant','Fitnessstudio','Bibliothek','Friseursalon','Zahnarztpraxis','Campingplatz','Freizeitpark','Polizeiwache','Weihnachtsmarkt','Bäckerei','Skipiste'],
 'Essen':['Pizza','Sushi','Döner','Spaghetti','Pommes','Burger','Pfannkuchen','Eis','Suppe','Salat','Waffel','Croissant','Popcorn','Schnitzel','Taco','Lasagne'],
@@ -351,7 +356,7 @@ const curG=()=>ON.G||hostInfo()?.g||null;
 const nm=(G,peer)=>esc(String((G.names&&G.names[peer])||'Jemand').slice(0,16));
 const isMine=peer=>{const m=meP();return m&&m.peer===peer};
 const myPeer=()=>meP()?.peer||'';
-const stepKey=G=>G.type==='quiz'&&G.phase==='q'?'q'+G.qn:G.type==='est'&&G.phase==='q'?'e'+G.qn:G.type==='word'&&G.phase==='ready'?'g'+G.tn:G.type==='word'&&G.phase==='play'?'w'+G.wn:G.type==='maj'&&G.phase==='vote'?'m'+G.cn:G.type==='spy'&&G.phase==='vote'?'v':G.type==='who'&&G.phase==='vote'?'c'+G.cn:null;
+const stepKey=G=>G.type==='same'&&G.phase==='q'?'s'+G.qn:G.type==='slf'&&G.phase==='q'?'l'+G.qn:G.type==='react'&&G.phase==='q'?'r'+G.qn:G.type==='quiz'&&G.phase==='q'?'q'+G.qn:G.type==='est'&&G.phase==='q'?'e'+G.qn:G.type==='word'&&G.phase==='ready'?'g'+G.tn:G.type==='word'&&G.phase==='play'?'w'+G.wn:G.type==='maj'&&G.phase==='vote'?'m'+G.cn:G.type==='spy'&&G.phase==='vote'?'v':G.type==='who'&&G.phase==='vote'?'c'+G.cn:null;
 const joined=()=>!!(meP()?.presence?.name);
 const pres=patch=>{if(ON.room)ON.room.presence(patch).catch(()=>{})};
 const push=()=>{pres({game:ON.G});render()};
@@ -362,6 +367,9 @@ function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=
  for(const p of ps){if(G.names[p.peer]!==pname(p)){G.names[p.peer]=pname(p);ch=true}
   if(!k)continue;const a=p.sameTab?ON.act:p.presence.act;if(!a||a.g!==G.id||a.k!==k)continue;
   if(G.type==='quiz'){if(!(p.peer in G.ans)&&Number.isInteger(a.v)&&a.v>=0&&a.v<4){G.ans[p.peer]=a.v;G.ord.push(p.peer);ch=true}}
+  else if(G.type==='same'){if(!(p.peer in G.ans)&&typeof a.v==='string'){G.ans[p.peer]=a.v.slice(0,24);ch=true}}
+  else if(G.type==='react'){if(!(p.peer in G.ans)&&typeof a.v==='number'&&isFinite(a.v)){G.ans[p.peer]=Math.round(a.v);ch=true}}
+  else if(G.type==='slf'){if(!(p.peer in G.ans)&&Array.isArray(a.v)){G.ans[p.peer]=SLFC.map((_,i)=>String(a.v[i]||'').slice(0,24));ch=true;if(!G.stop){G.stop=p.peer;const left=(ON.hostEnd-Date.now())/1000;if(left>15){G.tk++;G.dur=15;ON.hostEnd=Date.now()+15000}}}}
   else if(G.type==='est'){if(!(p.peer in G.ans)&&typeof a.v==='number'&&isFinite(a.v)){G.ans[p.peer]=a.v;ch=true}}
   else if(G.type==='word'){if(p.peer===wExpl(G)&&(a.v==='go'||a.v==='ok'||a.v==='skip')){wordAct(a.v);ch=true;break}}
   else if(G.type==='maj'){if((a.v==='a'||a.v==='b')&&G.votes[p.peer]!==a.v){G.votes[p.peer]=a.v;ch=true}}
@@ -369,17 +377,36 @@ function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=
    if(typeof a.v==='string'&&cand.includes(a.v)&&G.votes[p.peer]!==a.v){G.votes[p.peer]=a.v;ch=true}}}
  if(G.type==='quiz'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){quizReveal();ch=true}
  if(G.type==='est'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){estReveal();ch=true}
+ if(G.type==='same'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){sameReveal();ch=true}
+ if(G.type==='react'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){reactReveal();ch=true}
+ if(G.type==='slf'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){slfReveal();ch=true}
  if(ch)push()}
 
 function hostStart(type){const ps=players(),G={t:Date.now(),id:Math.random().toString(36).slice(2,9),type,names:{}};ps.forEach(p=>G.names[p.peer]=pname(p));ON.G=G;
  if(type==='quiz'){ON.deck=shuf(Object.entries(Q).flatMap(([c,a])=>a.map(q=>[c,q]))).slice(0,ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
  if(type==='spy'){const cat=rnd(Object.keys(SPY));G.cat=cat;G.word=rnd(SPY[cat]);G.ps=ps.map(p=>p.peer);G.spies=shuf(G.ps).slice(0,G.ps.length>=6?2:1);G.starter=rnd(G.ps);G.phase='show';G.votes={}}
+ if(type==='tf'){G.type='quiz';G.sub='tf';ON.deck=shuf(TF).slice(0,ON.qn).map(([t,w])=>['Wahr oder falsch',[t,w?'Wahr':'Falsch',w?'Falsch':'Wahr']]);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
+ if(type==='same'){ON.deck=shuf(SAME);G.total=Math.min(ON.qn,ON.deck.length);G.qn=0;G.sc={};sameQ()}
+ if(type==='slf'){G.total=3;G.qn=0;G.sc={};ON.letters=shuf(SLFL.split(''));slfQ()}
+ if(type==='react'){G.total=5;G.qn=0;G.sc={};reactQ()}
  if(type==='est'){ON.deck=shuf(EST.map((q,i)=>[q,EV[i]])).slice(0,ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};estQ()}
  if(type==='maj'){ON.deck=shuf(MAJ);G.cn=0;G.card=ON.deck[0];G.phase='vote';G.votes={};G.sc={}}
  if(type==='word'){const pp=shuf(ps.map(p=>p.peer));G.teams=pp.length>=4?[pp.filter((_,i)=>i%2==0),pp.filter((_,i)=>i%2==1)]:pp.map(x=>[x]);G.score=G.teams.map(()=>0);G.ti=G.teams.map(()=>0);G.team=0;G.round=1;G.rounds=pp.length>=4?3:2;G.tn=0;G.wn=0;G.dur=60;G.phase='ready';ON.wdeck=shuf(WORDS);ON.wi=0}
  if(type==='who'){ON.deck=shuf(WHO);G.cn=0;G.card=ON.deck[0];G.phase='vote';G.votes={}}
  ON.act=null;ON.peek=false;pres({act:null});push()}
-function quizQ(){const G=ON.G,[c,q]=ON.deck[G.qn];G.cat=c;G.q=q[0];G.opts=shuf(q.slice(1));ON.right=q[1];G.ri=-1;G.ans={};G.ord=[];G.gain={};G.phase='q';G.dur=20;ON.hostEnd=Date.now()+G.dur*1000+800}
+function quizQ(){const G=ON.G,[c,q]=ON.deck[G.qn];G.cat=c;G.q=q[0];G.opts=G.sub==='tf'?['Wahr','Falsch']:shuf(q.slice(1));ON.right=q[1];G.ri=-1;G.ans={};G.ord=[];G.gain={};G.phase='q';G.dur=20;ON.hostEnd=Date.now()+G.dur*1000+800}
+function sameQ(){const G=ON.G;G.q=ON.deck[G.qn];G.ans={};G.gain={};G.phase='q'}
+const norm=x=>String(x).toLowerCase().trim().replace(/\s+/g,' ').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,'');
+function sameReveal(){const G=ON.G;G.phase='r';const c={};for(const v of Object.values(G.ans)){const k=norm(v);if(k)c[k]=(c[k]||0)+1}
+ for(const [p,v] of Object.entries(G.ans)){const k=norm(v),pts=k?(c[k]-1)*5:0;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
+function slfQ(){const G=ON.G;G.letter=ON.letters[G.qn%ON.letters.length];G.ans={};G.pts={};G.stop=null;G.tk=(G.tk||0)+1;G.dur=120;G.phase='q';ON.hostEnd=Date.now()+G.dur*1000}
+function slfReveal(){const G=ON.G;G.phase='r';const L=norm(G.letter);
+ SLFC.forEach((_,ci)=>{const c={};for(const a of Object.values(G.ans)){const k=norm(a[ci]||'');if(k&&k[0]===L[0])c[k]=(c[k]||0)+1}
+  for(const [p,a] of Object.entries(G.ans)){const k=norm(a[ci]||'');const pts=k&&k[0]===L[0]?(c[k]>1?5:10):0;(G.pts[p]=G.pts[p]||[])[ci]=pts}});
+ for(const [p,a] of Object.entries(G.pts)){const sum=a.reduce((x,y)=>x+(y||0),0);G.gain=G.gain||{};G.sc[p]=(G.sc[p]||0)+sum}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
+function reactQ(){const G=ON.G;G.ans={};G.gain={};G.delay=1500+Math.random()*3500|0;G.phase='q'}
+function reactReveal(){const G=ON.G;G.phase='r';const ok=Object.entries(G.ans).filter(x=>x[1]>0);const best=ok.length?Math.min(...ok.map(x=>x[1])):0;
+ for(const [p,v] of Object.entries(G.ans)){const pts=v>0&&v===best?10:0;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
 function estQ(){const G=ON.G,[q,v]=ON.deck[G.qn];G.q=q[0]+(v[1]?' ('+v[1]+')':'');ON.right=[q[1],q[2],v[0]];G.a=null;G.ans={};G.gain={};G.phase='q'}
 function estReveal(){const G=ON.G,[txt,note,val]=ON.right;G.a=txt;G.note=note;G.val=val;G.phase='r';const d=Object.entries(G.ans).map(([p,x])=>[p,Math.abs(x-val)]);const best=Math.min(...d.map(x=>x[1]));
  for(const [p,x] of d){const pts=x===best?10:0;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}
@@ -415,14 +442,15 @@ V.online=()=>{const t=bar('Online spielen');
  const ps=players(),n=ps.length;
  return t+`<div class="stage"><span class="lbl">Raumcode</span><div class="word" style="letter-spacing:.08em">${esc(ON.code)}</div><p>Schick deinen Freunden diesen Link. Sie öffnen ihn am Handy und sind drin:</p><p class="link">${esc(roomLink())}</p><div class="row" style="justify-content:center"><button class="blue" data-act="oCopy">${ON.copied?'Kopiert!':'Link kopieren'}</button>${navigator.share?'<button data-act="oShare">Teilen …</button>':''}</div><h2 style="margin-top:26px">Lobby</h2><p>${n} ${n===1?'Person ist':'Leute sind'} im Raum.</p>
  <div class="chips" style="justify-content:center">${ps.map(p=>`<span class="chip ${p.sameTab?'me':''}" style="padding-right:14px">${esc(pname(p))}${p.sameTab?' (du)':''}</span>`).join('')}</div>
- <div class="opt"><h3>Fragen bei Quiz und Schätz mal</h3><div class="pick">${[5,10,15].map(v=>`<button data-act="oQn" data-v="${v}" class="${ON.qn===v?'on':''}">${v} Fragen</button>`).join('')}</div></div>
- <div class="games" style="text-align:left">${OG.map(([id,name,desc,min])=>`<button class="tile t-${id==='est'?'est':id==='maj'?'online':id}" data-act="oStart" data-v="${id}" ${n<min?'disabled':''} style="grid-template-columns:56px minmax(0,1fr);min-height:110px">${ICON[id==='maj'?'online':id]}<span><h3>${name}</h3><p>${desc}</p><small>${n<min?`Braucht mindestens ${min} Leute`:'Antippen zum Starten'}</small></span></button>`).join('')}</div>
+ <div class="opt"><h3>Runden bei Quiz, Wahr oder falsch, Gleiche Gedanken und Schätz mal</h3><div class="pick">${[5,10,15].map(v=>`<button data-act="oQn" data-v="${v}" class="${ON.qn===v?'on':''}">${v} Fragen</button>`).join('')}</div></div>
+ <div class="games" style="text-align:left">${OG.map(([id,name,desc,min])=>`<button class="tile t-${OCL[id]}" data-act="oStart" data-v="${id}" ${n<min?'disabled':''} style="grid-template-columns:56px minmax(0,1fr);min-height:110px">${ICON[OIC[id]||id]}<span><h3>${name}</h3><p>${desc}</p><small>${n<min?`Braucht mindestens ${min} Leute`:'Antippen zum Starten'}</small></span></button>`).join('')}</div>
  <p class="note">Wer ein Spiel startet, leitet es. Die anderen sehen es sofort auf ihrem Handy.</p></div>`};
 
-const OG=[['quiz', 'Quiz', 'Alle bekommen dieselbe Frage. Wer schnell und richtig antwortet, punktet.', 1], ['est', 'Schätz mal', 'Jeder tippt seine Schätzung ein. Wer am nächsten dran ist, kriegt die Punkte.', 1], ['word', 'Begriffe-Rennen', 'Einer sieht das Wort am Handy und erklärt, spielt vor oder zeichnet. Die anderen raten.', 2], ['spy', 'Wer ist der Spion?', 'Alle kennen das geheime Wort, nur der Spion nicht.', 3], ['maj', 'Entweder oder', 'Pizza oder Burger? Wer wie die Mehrheit stimmt, bekommt einen Punkt.', 2], ['who', 'Wer würde eher …', 'Geheim abstimmen, wer am ehesten so etwas tun würde.', 2]];
+const OG=[['quiz','Quiz','Alle bekommen dieselbe Frage. Wer schnell und richtig antwortet, punktet.',1],['tf','Wahr oder falsch','Verrückte Fakten: stimmt das oder ist es Quatsch?',1],['same','Gleiche Gedanken','Alle schreiben ein Wort zum Thema. Punkte für jeden, der dasselbe denkt.',2],['slf','Stadt, Land, Fluss','Ein Buchstabe, sechs Kategorien. Wer zuerst fertig ist, stoppt die Runde.',2],['react','Reaktionstest','Sobald es grün wird: tippen! Der Schnellste gewinnt.',2],['est','Schätz mal','Jeder tippt seine Schätzung ein. Wer am nächsten dran ist, kriegt die Punkte.',1],['word','Begriffe-Rennen','Einer sieht das Wort und erklärt, spielt vor oder zeichnet. Die anderen raten.',2],['maj','Entweder oder','Pizza oder Burger? Wer wie die Mehrheit stimmt, bekommt einen Punkt.',2],['who','Wer würde eher …','Geheim abstimmen, wer am ehesten so etwas tun würde.',2],['spy','Wer ist der Spion?','Alle kennen das geheime Wort, nur der Spion nicht.',3]];
+const OCL={quiz:'quiz',tf:'blue2',same:'word',slf:'est',react:'spy',est:'est2',word:'word2',maj:'online',who:'who',spy:'spy'},OIC={tf:'quiz',same:'who',slf:'word',react:'est',maj:'online'};
 function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)?ON.act.v:null,ps=players();
  if(G.type==='quiz'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span> <span class="lbl">${esc(G.cat)}</span>`;
-  if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="quiz">Neues Quiz</button>${lobbyBtn}`)}</div>`}
+  if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.sub||'quiz'}">Nochmal</button>${lobbyBtn}`)}</div>`}
   if(G.phase==='q'){const done=Object.keys(G.ans).length;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${timerHtml()}<div class="opts">${G.opts.map((o,i)=>`<button data-act="oAns" data-i="${i}" class="${mine===i?'sel':''}" ${mine!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div><p class="hint">${mine!=null?'Antwort gesendet. ':''}${done} von ${ps.length} haben geantwortet</p>${ON.G?`<button data-act="oReveal">Auflösen</button>`:''}</div>`}
   const myI=G.ans[me],g=G.gain[me]||0;
   return `<div class="stage">${head}<h2 style="margin-top:12px">${myI==null?'Keine Antwort':g?`Richtig! +${g}`:'Leider falsch'}</h2><div class="q">${esc(G.q)}</div><div class="opts">${G.opts.map((o,i)=>`<button tabindex="-1" class="${i===G.ri?'ok':i===myI?'no':''}">${esc(o)}</button>`).join('')}</div><p class="note">Schnellste richtige Antwort: +15, sonst +10.</p>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri wide" data-act="oNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
@@ -432,6 +460,22 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
   if(G.phase==='vote')return `<div class="stage"><h2>Wer ist der Spion?</h2><p>Tippe auf deinen Verdächtigen.</p><div class="pick">${G.ps.filter(p=>p!==me).map(p=>`<button data-act="oVote" data-v="${esc(p)}" class="${mine===p?'sel':''}">${nm(G,p)}</button>`).join('')}</div><p class="hint">${Object.keys(G.votes).length} von ${G.ps.length} haben abgestimmt</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="reveal">Auflösen</button>`)}</div>`;
   const tl=tally(G),caught=tl.length&&G.spies.includes(tl[0][0])&&(tl.length<2||tl[1][1]<tl[0][1]);
   return `<div class="stage"><h2>${caught?'Erwischt!':'Der Spion gewinnt!'}</h2><div class="secret spy"><p>${G.spies.length>1?'Die Spione waren':'Der Spion war'}</p><div class="word">${G.spies.map(p=>nm(G,p)).join(' & ')}</div></div><p>Das Wort war <b>${esc(G.word)}</b>.</p><ol class="rank">${tl.map(([p,c])=>`<li><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${hostBtns(G,`<button class="pri" data-act="oStart" data-v="spy">Neue Runde</button>${lobbyBtn}`)}</div>`}
+ const rk=G.type==='same'||G.type==='slf'||G.type==='react';
+ if(rk&&G.phase==='end'){const so=Object.entries(G.sc).sort((a,b)=>b[1]-a[1]),top=so[0];return `<div class="stage"><h2>${!top?'Fertig!':so[1]&&so[1][1]===top[1]?'Unentschieden!':nm(G,top[0])+' gewinnt!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.type}">Nochmal</button>${lobbyBtn}`)}</div>`}
+ const nextB=rk?hostBtns(G,`<button class="pri wide" data-act="oRkNext">${G.qn+1>=G.total?'Zum Ergebnis':'Weiter'}</button>${lobbyBtn}`):'',head2=`<span class="lbl">Runde ${G.qn+1} von ${G.total}</span>`,cnt=()=>`<p class="hint">${Object.keys(G.ans).length} von ${ps.length} sind fertig</p>`;
+ if(G.type==='same'){
+  if(G.phase==='q'){const sent=G.ans[me]!=null||mine!=null;return `<div class="stage">${head2}<h2 style="margin-top:14px">${esc(G.q)}</h2><p>Schreib das erste Wort, das dir einfällt. Du bekommst Punkte für jeden, der dasselbe schreibt.</p>${sent?`<p class="q" style="font-size:22px">Du hast: ${esc(G.ans[me]??mine)}</p>`:`<form id="samef" class="row"><input id="sguess" maxlength="24" placeholder="Ein Wort" autocomplete="off"><button class="pri">Senden</button></form>`}${cnt()}${ON.G?'<button data-act="oRkReveal">Auflösen</button>':''}</div>`}
+  const grp={};for(const [p,v] of Object.entries(G.ans)){const k=norm(v)||'(leer)';(grp[k]=grp[k]||{w:v,ps:[]}).ps.push(p)}
+  return `<div class="stage">${head2}<h2 style="margin-top:14px">${esc(G.q)}</h2><ol class="rank">${Object.values(grp).sort((a,b)=>b.ps.length-a.ps.length).map(g=>`<li><span>${esc(g.w)}<br><small style="font-weight:400">${g.ps.map(p=>nm(G,p)+(isMine(p)?' (du)':'')).join(', ')}</small></span><span>${g.ps.length>1?'+'+(g.ps.length-1)*5:'0'}</span></li>`).join('')}</ol>${onRank(G,G.sc)}${nextB}</div>`}
+ if(G.type==='slf'){
+  if(G.phase==='q'){const sent=G.ans[me]!=null||mine!=null;return `<div class="stage">${head2}<p style="margin:10px 0 0">Der Buchstabe ist</p><div class="word">${esc(G.letter)}</div>${timerHtml()}${G.stop?`<p class="err">${nm(G,G.stop)} ist fertig! Gleich ist Schluss.</p>`:''}${sent?'<p class="q" style="font-size:22px">Abgegeben! Warte auf die anderen.</p>':`<div class="slf">${SLFC.map((c,i)=>`<label>${c}<input id="slf${i}" maxlength="24" autocomplete="off" value="${esc((ON.slf&&ON.slf.k===G.id+G.qn&&ON.slf.v[i])||'')}"></label>`).join('')}</div><button class="pri wide" data-act="oSlf">Fertig!</button>`}${cnt()}</div>`}
+  const pl=Object.keys(G.ans);
+  return `<div class="stage">${head2}<h2 style="margin-top:12px">Buchstabe ${esc(G.letter)}</h2><p class="note">Einmalige Antwort: 10, doppelt: 5, falsch oder leer: 0. Schummler dürft ihr selbst auslachen.</p>${SLFC.map((c,ci)=>`<div class="box" style="text-align:left;padding:12px;margin:10px 0"><b>${c}</b><div class="got" style="justify-content:flex-start">${pl.map(p=>`<span class="${(G.pts[p]||[])[ci]?'':'s'}">${nm(G,p)}: ${esc(G.ans[p][ci]||'–')} +${(G.pts[p]||[])[ci]||0}</span>`).join('')}</div></div>`).join('')}${onRank(G,G.sc)}${nextB}</div>`}
+ if(G.type==='react'){
+  if(G.phase==='q'){const sent=G.ans[me]!=null||mine!=null,k=G.id+G.qn;if(!ON.rx||ON.rx.k!==k)rxStart(k,G.delay);const r=ON.rx;
+   return `<div class="stage">${head2}<p style="margin-top:12px">Tippe, sobald es grün wird. Zu früh tippen zählt nicht!</p>${sent?`<p class="q">${r.ms>0?'Deine Zeit: '+r.ms+' ms':'Zu früh getippt!'}</p><p>Warte auf die anderen …</p>`:r.st==='go'?'<button class="tap go" data-act="oTap">JETZT!</button>':'<button class="tap" data-act="oTap">Warte …</button>'}${cnt()}${ON.G?'<button data-act="oRkReveal">Auflösen</button>':''}</div>`}
+  const rows=Object.entries(G.ans).sort((a,b)=>(a[1]>0?a[1]:1e9)-(b[1]>0?b[1]:1e9));
+  return `<div class="stage">${head2}<h2 style="margin-top:12px">Ergebnis</h2><ol class="rank">${rows.map(([p,v])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}</span><span>${v>0?v+' ms':'zu früh'}</span></li>`).join('')}</ol><h3>Gesamtstand</h3>${onRank(G,G.sc)}${nextB}</div>`}
  if(G.type==='est'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span>`;
   if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' schätzt am besten!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="est">Nochmal</button>${lobbyBtn}`)}</div>`}
   if(G.phase==='q'){const done=Object.keys(G.ans).length,sent=G.ans[me]!=null||mine!=null;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${sent?`<p class="q" style="font-size:20px">Deine Schätzung: ${esc(fmt(G.ans[me]??mine))}</p>`:`<form id="estf" class="row"><input id="eguess" type="text" inputmode="decimal" placeholder="Deine Zahl" autocomplete="off"><button class="pri">Senden</button></form>`}<p class="hint">${done} von ${ps.length} haben geschätzt</p>${ON.G?`<button data-act="oEstReveal">Auflösen</button>`:''}</div>`}
@@ -454,6 +498,8 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
  const tl=tally(G);
  return `<div class="stage"><span class="lbl">Karte ${G.cn+1}</span><h2 style="margin-top:14px">Wer würde eher …</h2><div class="q">${esc(G.card)}</div><ol class="rank">${tl.map(([p,c])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${tl.length?`<p>${nm(G,tl[0][0])} muss erklären, warum!</p>`:''}${hostBtns(G,`<button class="pri wide" data-act="oNextCard">Nächste Karte</button>${lobbyBtn}`)}</div>`}
 
+function rxStart(k,delay){if(ON.rx&&ON.rx.tm)clearTimeout(ON.rx.tm);const r={k,st:'wait',ms:0};ON.rx=r;r.tm=setTimeout(()=>{if(ON.rx!==r)return;r.st='go';r.t0=performance.now();render()},delay)}
+function slfSend(){const G=curG();if(!G)return;const v=SLFC.map((_,i)=>{const el=document.getElementById('slf'+i);return el?el.value.trim().slice(0,24):((ON.slf&&ON.slf.k===G.id+G.qn&&ON.slf.v[i])||'')});sendAct(stepKey(G),v);render()}
 const sendAct=(k,v)=>{const G=curG();if(!G)return;ON.act={g:G.id,k,v};pres({act:ON.act});if(ON.G)hostStep()};
 
 /* ---------- Verbindung über Raumcode (PeerJS, ohne Konto) ---------- */
@@ -502,7 +548,9 @@ const startTimer=sec=>{S.g.end=Date.now()+sec*1000;S.g.dur=sec};
 setInterval(()=>{
  if(ON.G&&ON.G.type==='quiz'&&ON.G.phase==='q'&&Date.now()>ON.hostEnd){quizReveal();push()}
  if(ON.G&&ON.G.type==='word'&&ON.G.phase==='play'&&Date.now()>ON.hostEnd){ON.G.phase='sum';push()}
- let g=S.g;if(S.view==='online'){const G=curG();g=null;if(G&&((G.type==='quiz'&&G.phase==='q')||(G.type==='word'&&G.phase==='play'))){const k=G.id+':'+G.type+(G.type==='word'?G.tn:G.qn);ON.ends[k]=ON.ends[k]||Date.now()+G.dur*1000;g={end:ON.ends[k],dur:G.dur,on:1}}}
+ if(ON.G&&ON.G.type==='slf'&&ON.G.phase==='q'&&Date.now()>ON.hostEnd+4000){slfReveal();push()}
+ if(S.view==='online'){const G=curG();if(G&&G.type==='slf'&&G.phase==='q'){const k=G.id+':l'+G.qn+'_'+G.tk;if(ON.ends[k]&&Date.now()>ON.ends[k]&&!(ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)))slfSend()}}
+ let g=S.g;if(S.view==='online'){const G=curG();g=null;if(G&&((G.type==='quiz'&&G.phase==='q')||(G.type==='word'&&G.phase==='play')||(G.type==='slf'&&G.phase==='q'))){const k=G.type==='slf'?G.id+':l'+G.qn+'_'+G.tk:G.id+':'+G.type+(G.type==='word'?G.tn:G.qn);ON.ends[k]=ON.ends[k]||Date.now()+G.dur*1000;g={end:ON.ends[k],dur:G.dur,on:1}}}
  if(!g||!g.end)return;const left=Math.max(0,g.end-Date.now()),n=document.getElementById('tnum'),b=document.getElementById('tbar');
  if(n){const s=Math.ceil(left/1000);n.textContent=s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:s}
  if(b)b.style.width=(left/(g.dur*1000)*100)+'%';
@@ -521,6 +569,10 @@ oJoin(){netStart(false,ON.join);return 1},
 oJoinCode(){netStart(false,document.getElementById('ocode').value);return 1},
 oCopy(){const l=roomLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{ON.copied=1;render();setTimeout(()=>{ON.copied=0;render()},2000)}).catch(()=>{});return 1},
 oShare(){navigator.share({title:'Spieleabend',text:'Komm in meinen Spieleraum!',url:roomLink()}).catch(()=>{});return 1},
+oRkReveal(){const G=ON.G;if(G){if(G.type==='same')sameReveal();if(G.type==='react')reactReveal();push()}return 1},
+oRkNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;G.type==='same'?sameQ():G.type==='slf'?slfQ():reactQ()}ON.act=null;push();return 1},
+oSlf(){slfSend();return 1},
+oTap(){const G=curG(),r=ON.rx;if(!G||!r||r.done)return 1;r.done=1;clearTimeout(r.tm);r.ms=r.st==='go'?Math.max(1,Math.round(performance.now()-r.t0)):-1;sendAct(stepKey(G),r.ms);render();return 1},
 oEstReveal(){if(ON.G){estReveal();push()}return 1},
 oEstNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;estQ()}ON.act=null;push();return 1},
 oMaj(e){sendAct(stepKey(curG()),e.dataset.v)},
@@ -564,7 +616,8 @@ whoNext(){S.g.i++}
 
 let lastK='';function render(){const G=S.view==='online'?curG():null,k=S.view+'|'+(S.g?.phase||'')+(S.g?.i??'')+'|'+(G?G.id+G.phase+(G.qn??G.cn??''):'');const f=document.activeElement?.id,fv=document.activeElement?.value;app.innerHTML=(V[S.view]||V.home)();if(k!==lastK){lastK=k;try{scrollTo(0,0)}catch(e){}}else if(f){const el=document.getElementById(f);if(el){if(el.tagName==='INPUT'&&fv!=null)el.value=fv;el.focus()}}window.claude?.hot?.snapshot?.(()=>S)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f&&!f(b))render()});
-document.addEventListener('submit',e=>{if(e.target.id==='estf'){e.preventDefault();const raw=document.getElementById('eguess').value.trim().replace(/\s|\.(?=\d{3}(\D|$))/g,'').replace(',','.'),v=parseFloat(raw);if(isFinite(v)){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='onf'){e.preventDefault();const v=document.getElementById('oname').value.trim().slice(0,16);if(v){ON.name=v;try{localStorage.setItem('spieleabend-name',v)}catch(x){}joinRoom();render()}return}if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('pname'),v=inp.value.trim().slice(0,16);if(v&&S.players.length<12){S.players.push(v);S.opt.teams=null;saveP();render();document.getElementById('pname').focus()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('slf')){const G=curG();if(!G)return;const k=G.id+G.qn;if(!ON.slf||ON.slf.k!==k)ON.slf={k,v:[]};ON.slf.v[+t.id.slice(3)]=t.value}});
+document.addEventListener('submit',e=>{if(e.target.id==='samef'){e.preventDefault();const v=document.getElementById('sguess').value.trim().slice(0,24);if(v){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='estf'){e.preventDefault();const raw=document.getElementById('eguess').value.trim().replace(/\s|\.(?=\d{3}(\D|$))/g,'').replace(',','.'),v=parseFloat(raw);if(isFinite(v)){sendAct(stepKey(curG()),v);render()}return}if(e.target.id==='onf'){e.preventDefault();const v=document.getElementById('oname').value.trim().slice(0,16);if(v){ON.name=v;try{localStorage.setItem('spieleabend-name',v)}catch(x){}joinRoom();render()}return}if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('pname'),v=inp.value.trim().slice(0,16);if(v&&S.players.length<12){S.players.push(v);S.opt.teams=null;saveP();render();document.getElementById('pname').focus()}});
 
 const start=d=>{if(d&&d.view&&d.opt)S=d;if(S.view==='online')S.view='home';const h=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{4}$/.test(h)){ON.join=h;S.view='online'}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
