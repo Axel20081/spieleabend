@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spieleabend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17140c);--ink:light-dark(#1d1a14,#fff4cc);--card:light-dark(#fff,#262013);--soft:light-dark(#fff4c2,#2f2817);--pink:#ff3d7f;--blue:#2747ff;--orange:#ff7a1a;--line:light-dark(#1d1a14,#fff4cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--line);background:var(--card);border-radius:16px;min-height:48px;padding:10px 18px;font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--pink);color:#fff}
+.blue{background:var(--blue);color:#fff}
+.wide{width:100%;font-size:20px;min-height:60px}
+input{font:inherit;font-size:17px;border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card);color:var(--ink);min-height:48px;flex:1}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:10px 0 22px}
+.top h1{font-size:clamp(44px,9vw,76px)}
+.top p{margin:6px 0 0;max-width:40ch}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;margin-bottom:18px}
+.box h2{font-size:26px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--line);border-radius:99px;padding:4px 6px 4px 14px;font-weight:700;background:var(--soft)}
+.chip button{min-height:32px;width:32px;padding:0;border-radius:99px;box-shadow:none;border-width:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.tile{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:18px;border-radius:22px;min-height:130px}
+.tile h3{font-size:28px}
+.tile p{margin:4px 0 0;font-weight:400;font-size:15px}
+.tile small{display:block;margin-top:6px;font-size:13px;opacity:.8}
+.tile svg{width:72px;height:72px}
+.t-quiz{background:var(--blue);color:#fff}.t-spy{background:#1d1a14;color:#ffd23f}.t-word{background:var(--pink);color:#fff}.t-est{background:var(--orange);color:#1d1a14}.t-who{background:#fff;color:#1d1a14}.t-online{background:#00b3c7;color:#1d1a14}
+.me{outline:4px solid var(--pink)}.sel{background:var(--pink)!important;color:#fff}
+:root[data-theme=dark] .t-spy,.dk .t-spy{border-color:#ffd23f}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.bar b{font-family:"Lilita One";font-weight:400;font-size:24px}
+.bar button{min-height:42px;padding:6px 14px}
+.stage{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,36px);text-align:center;box-shadow:0 8px 0 var(--line)}
+.stage h2{font-size:clamp(30px,6vw,46px);margin-bottom:12px}
+.stage .q{font-size:clamp(22px,4.4vw,32px);font-weight:700;line-height:1.25;margin:10px 0 22px}
+.word{font-family:"Lilita One";font-size:clamp(44px,11vw,88px);line-height:1;margin:18px 0;overflow-wrap:anywhere}
+.lbl{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:3px 14px;font-size:14px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.opts button{font-size:19px;min-height:64px}
+.ok{background:#21c46b!important;color:#fff}.no{background:#ff4a3d!important;color:#fff}
+.timer{height:16px;border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px;background:var(--soft)}
+.timer i{display:block;height:100%;background:var(--pink);width:100%}
+.tnum{font-family:"Lilita One";font-size:34px}
+.pickers{display:grid;gap:14px;margin:18px 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pick button{box-shadow:0 3px 0 var(--line);min-height:44px}
+.pick .on{background:var(--blue);color:#fff}
+.opt{text-align:left;margin-bottom:16px}
+.opt h3{font-size:20px;margin-bottom:8px}
+.opt .pick{justify-content:flex-start}
+.rank{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;text-align:left}
+.rank li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:3px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:700;background:var(--soft)}
+.rank li:first-child{background:var(--pink);color:#fff;font-size:20px}
+.rank span:last-child{font-family:"Lilita One";font-size:24px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;text-align:left}
+.teams div{border:3px solid var(--line);border-radius:16px;padding:12px}
+.teams div:first-child{background:var(--blue);color:#fff}.teams div:last-child{background:var(--pink);color:#fff}
+.note{font-size:15px;opacity:.85;margin:10px 0 0}
+.hint{font-size:14px;margin-top:16px;opacity:.8}
+.secret{background:#1d1a14;color:#ffd23f;border-radius:20px;padding:24px;margin:10px 0 18px}
+.secret.spy{background:var(--pink);color:#fff}
+.got{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.got span{border:2px solid var(--line);border-radius:99px;padding:2px 12px;font-weight:700}
+.got .s{opacity:.5;text-decoration:line-through}
+.score2{display:flex;gap:12px;justify-content:center;margin:8px 0 16px}
+.score2 div{border:3px solid var(--line);border-radius:16px;padding:6px 16px;font-weight:700}
+.err{background:#ff4a3d;color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}.link{overflow-wrap:anywhere;font-weight:700;background:var(--soft);border:2px dashed var(--line);border-radius:12px;padding:8px 12px}
+.foot{text-align:center;font-size:14px;margin-top:26px;opacity:.75}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<main id="app"><h1>Spieleabend</h1></main>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+
+/* Fragen: [Frage, richtig, falsch, falsch, falsch] */
+const Q={
+'Allgemeinwissen':[
+['Wie viele Tage hat ein Schaltjahr?','366','365','364','367'],
+['Welche Farbe entsteht, wenn man Blau und Gelb mischt?','Grün','Lila','Orange','Braun'],
+['Wie viele Minuten hat ein Tag?','1440','1240','1640','1000'],
+['Welches ist das größte Organ des Menschen?','Die Haut','Die Leber','Das Gehirn','Die Lunge'],
+['Wie viele Ecken hat ein Würfel?','8','6','12','4'],
+['Wer hat die Mona Lisa gemalt?','Leonardo da Vinci','Michelangelo','Pablo Picasso','Vincent van Gogh'],
+['Wie heißt die Hauptstadt von Belgien?','Brüssel','Antwerpen','Lüttich','Gent'],
+['In welchem Jahr fiel die Berliner Mauer?','1989','1991','1985','1979'],
+['Wie viele Bundesländer hat Deutschland?','16','14','12','18'],
+['Wie viele Sekunden hat eine Stunde?','3600','6000','1800','2400'],
+['Welche Sprache hat die meisten Muttersprachler?','Chinesisch (Mandarin)','Englisch','Spanisch','Hindi'],
+['Wie viele Seiten hat ein Sechseck?','6','5','7','8']],
+'Geografie':[
+['Welcher ist der höchste Berg der Welt?','Mount Everest','K2','Mont Blanc','Kilimandscharo'],
+['Was ist die Hauptstadt von Australien?','Canberra','Sydney','Melbourne','Perth'],
+['Welcher ist der größte Ozean?','Pazifik','Atlantik','Indischer Ozean','Arktischer Ozean'],
+['Auf welchem Kontinent liegt Ägypten?','Afrika','Asien','Europa','Australien'],
+['Was ist die Hauptstadt von Kanada?','Ottawa','Toronto','Vancouver','Montreal'],
+['Welcher Fluss fließt durch Wien?','Donau','Rhein','Elbe','Inn'],
+['Welches ist das flächenmäßig größte Land der Welt?','Russland','Kanada','China','USA'],
+['Welche Stadt liegt NICHT in Italien?','Marseille','Neapel','Turin','Bologna'],
+['Welches Land hat die Form eines Stiefels?','Italien','Griechenland','Portugal','Kroatien'],
+['Welches Land hat seit 2023 die meisten Einwohner?','Indien','China','USA','Indonesien'],
+['In welchem Land liegt Machu Picchu?','Peru','Mexiko','Chile','Brasilien'],
+['Welche Wüste ist die größte heiße Wüste der Welt?','Sahara','Gobi','Kalahari','Atacama']],
+'Film & Musik':[
+['Wie heißt der Zauberschüler mit der Blitznarbe?','Harry Potter','Frodo','Percy Jackson','Merlin'],
+['Welche Band sang „Bohemian Rhapsody“?','Queen','The Beatles','ABBA','The Rolling Stones'],
+['Wie heißt der Schneemann in „Die Eiskönigin“?','Olaf','Sven','Kristoff','Hans'],
+['Aus welchem Land kommt ABBA?','Schweden','Norwegen','Dänemark','Finnland'],
+['Wie heißt der Bösewicht mit schwarzer Maske in Star Wars?','Darth Vader','Darth Maul','Boba Fett','Jabba'],
+['Wer wird „King of Pop“ genannt?','Michael Jackson','Elvis Presley','Prince','Freddie Mercury'],
+['Wie viele Saiten hat eine normale Gitarre?','6','4','5','8'],
+['Aus welchem Land kommt der Superheld Black Panther?','Wakanda','Asgard','Atlantis','Sokovia'],
+['Welches Tier begleitet Shrek?','Ein Esel','Ein Pferd','Ein Drache','Ein Hund'],
+['Welcher Film über ein sinkendes Schiff gewann 11 Oscars?','Titanic','Poseidon','Waterworld','Der Sturm'],
+['Wie heißt der Clownfisch, der in einem Pixar-Film gesucht wird?','Nemo','Dory','Marlin','Bubbles'],
+['Welches Instrument hat 88 Tasten?','Klavier','Akkordeon','Orgel','Keyboard-Gitarre']],
+'Sport':[
+['Wie lang ist ein Marathon?','42,195 km','40 km','21,1 km','50 km'],
+['Wie viele Ringe hat das olympische Symbol?','5','4','6','7'],
+['In welcher Sportart gibt es einen „Slam Dunk“?','Basketball','Volleyball','Tennis','Handball'],
+['Wie viele Löcher hat ein normaler Golfplatz?','18','9','12','20'],
+['Wie heißt beim Tennis der Spielstand 40:40?','Einstand','Vorteil','Satzball','Tiebreak'],
+['Aus welchem Land kommt Judo?','Japan','China','Korea','Thailand'],
+['Wie viele Spieler hat ein Volleyball-Team auf dem Feld?','6','5','7','8'],
+['Welche Farbe hat das Trikot des Führenden bei der Tour de France?','Gelb','Grün','Rot','Weiß'],
+['Wie viele Spieler stehen pro Fußball-Team auf dem Feld?','11','10','12','9'],
+['Wie viele Punkte gibt ein Touchdown im American Football?','6','7','3','5'],
+['Wie lange dauert ein Fußballspiel regulär?','90 Minuten','80 Minuten','100 Minuten','60 Minuten'],
+['In welcher Sportart benutzt man einen Puck?','Eishockey','Curling','Polo','Lacrosse']],
+'Wissenschaft':[
+['Was ist das chemische Symbol für Gold?','Au','Ag','Go','Gd'],
+['Welcher Planet ist der Sonne am nächsten?','Merkur','Venus','Mars','Erde'],
+['Wie viele Beine hat eine Spinne?','8','6','10','12'],
+['Bei wie viel Grad kocht Wasser auf Meereshöhe?','100 °C','90 °C','120 °C','80 °C'],
+['Was ist H₂O?','Wasser','Wasserstoff','Sauerstoff','Salz'],
+['Welcher ist der größte Planet unseres Sonnensystems?','Jupiter','Saturn','Neptun','Erde'],
+['Wie viele Knochen hat ein erwachsener Mensch?','206','150','300','412'],
+['Welches Gas brauchen Pflanzen für die Fotosynthese?','Kohlendioxid','Helium','Stickstoff','Wasserstoff'],
+['Welcher Planet wird „Roter Planet“ genannt?','Mars','Venus','Jupiter','Merkur'],
+['Was ist schneller?','Licht','Schall','Beide gleich schnell','Ein Düsenjet'],
+['Wie viele Herzkammern hat das menschliche Herz?','4','2','3','6'],
+['Welches Metall ist bei Raumtemperatur flüssig?','Quecksilber','Blei','Zinn','Aluminium']],
+'Essen & Trinken':[
+['Was ist die Hauptzutat von Guacamole?','Avocado','Erbsen','Gurke','Limette'],
+['Woraus wird Tofu gemacht?','Sojabohnen','Reis','Kichererbsen','Weizen'],
+['Welches Land ist berühmt für Fritten, Waffeln und Pralinen?','Belgien','Niederlande','Schweiz','Frankreich'],
+['Aus welcher Pflanze wird Schokolade gemacht?','Kakao','Kaffee','Vanille','Zuckerrohr'],
+['Welches Gewürz gilt als das teuerste der Welt?','Safran','Vanille','Zimt','Pfeffer'],
+['Woraus besteht Hummus hauptsächlich?','Kichererbsen','Linsen','Bohnen','Erbsen'],
+['Welche Frucht trägt ihre Samen außen?','Erdbeere','Himbeere','Kiwi','Banane'],
+['Was ist Kimchi?','Fermentiertes Gemüse aus Korea','Japanische Nudelsuppe','Chinesischer Tee','Thailändisches Curry'],
+['Aus welchem Land kommt die Pizza ursprünglich?','Italien','Griechenland','USA','Spanien'],
+['Welche Nuss steckt in echtem Nutella?','Haselnuss','Walnuss','Mandel','Erdnuss'],
+['Was wird aus Trauben gemacht?','Wein','Bier','Cidre','Sake'],
+['Welches Gemüse lässt einen beim Schneiden weinen?','Zwiebel','Knoblauch','Lauch','Paprika']],
+'Tiere':[
+['Welches ist das schnellste Landtier?','Gepard','Löwe','Antilope','Pferd'],
+['Welches ist das größte Tier der Welt?','Blauwal','Elefant','Pottwal','Giraffe'],
+['Wie viele Herzen hat ein Oktopus?','3','1','2','8'],
+['Welches Säugetier kann richtig fliegen?','Fledermaus','Pinguin','Strauß','Maulwurf'],
+['Wie nennt man ein Känguru-Baby?','Joey','Kitz','Fohlen','Welpe'],
+['Was frisst ein Großer Panda hauptsächlich?','Bambus','Fisch','Beeren','Insekten'],
+['Wie viele Beine hat ein Insekt?','6','8','4','10'],
+['Welcher Vogel kann rückwärts fliegen?','Kolibri','Adler','Spatz','Taube'],
+['Welches Tier hat unter seinem weißen Fell schwarze Haut?','Eisbär','Schneehase','Polarfuchs','Schneeleopard'],
+['Wie heißt ein männliches Huhn?','Hahn','Kapaun','Henne','Küken'],
+['Welches Tier ist das größte Landsäugetier?','Afrikanischer Elefant','Nashorn','Nilpferd','Giraffe'],
+['Wie heißt die Larve eines Frosches?','Kaulquappe','Raupe','Made','Puppe']]
+};
+
+/* Schätzfragen: [Frage, Zahl als Text, Zusatz] */
+const EST=[
+['Wie hoch ist der Eiffelturm mit Antennen (in Metern)?','330 m','Seit 2022 durch eine neue Antenne.'],
+['Wie viele Länder sind Mitglied der EU?','27','Seit dem Brexit 2020.'],
+['Wie viele Tasten hat ein Klavier?','88','52 weiße und 36 schwarze.'],
+['In welchem Jahr kam das erste iPhone heraus?','2007',''],
+['Wie tief ist der Marianengraben an der tiefsten Stelle (in Metern)?','rund 11.000 m','Etwa 10.900 bis 11.000 m.'],
+['Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?','32',''],
+['Wie weit ist der Mond im Durchschnitt entfernt (in km)?','rund 384.400 km',''],
+['In welchem Jahr landeten zum ersten Mal Menschen auf dem Mond?','1969','Apollo 11.'],
+['Wie viele Einwohner hat Deutschland ungefähr?','rund 83 Millionen',''],
+['Wie lang ist der Erdumfang am Äquator (in km)?','rund 40.075 km',''],
+['Wie hoch ist der Mount Everest (in Metern)?','8.849 m','Offizielle Messung von 2020.'],
+['In welchem Jahr wurde Google gegründet?','1998',''],
+['Wie lange braucht das Licht von der Sonne zur Erde?','gut 8 Minuten','Etwa 8 Minuten und 20 Sekunden.'],
+['Wie viele Zeitzonen hat Russland?','11',''],
+['Wie viele Länder gibt es in Afrika?','54','Von der UNO anerkannt.'],
+['Wie viele Knochen hat ein erwachsener Mensch?','206',''],
+['Wie viele Liter Blut hat ein Erwachsener ungefähr?','etwa 5 Liter','Je nach Körpergröße 4,5 bis 6 Liter.'],
+['Wie viele Sprachen werden weltweit gesprochen?','rund 7.000',''],
+['Wie lang ist die Chinesische Mauer mit allen Abschnitten (in km)?','rund 21.000 km','Laut chinesischer Vermessung von 2012.'],
+['Wie viele Einwohner hat Belgien ungefähr?','knapp 12 Millionen',''],
+['Wie viele Herzen schlagen in einem Regenwurm?','5 Herzpaare','Genauer: 5 Paare von „Herzen“ (Aortenbögen).'],
+['Wie alt wurde die älteste nachgewiesene Person (in Jahren)?','122','Jeanne Calment aus Frankreich.'],
+['Wie viele Stunden schläft eine Katze am Tag ungefähr?','12 bis 16 Stunden',''],
+['Wie viele Kilometer ist es von Brüssel nach Berlin (Luftlinie)?','rund 650 km','']
+];
+
+const SPY={
+'Orte':['Strand','Krankenhaus','Schule','Flughafen','Kino','Supermarkt','Zoo','Schwimmbad','Bahnhof','Restaurant','Fitnessstudio','Bibliothek','Friseursalon','Zahnarztpraxis','Campingplatz','Freizeitpark','Polizeiwache','Weihnachtsmarkt','Bäckerei','Skipiste'],
+'Essen':['Pizza','Sushi','Döner','Spaghetti','Pommes','Burger','Pfannkuchen','Eis','Suppe','Salat','Waffel','Croissant','Popcorn','Schnitzel','Taco','Lasagne'],
+'Tiere':['Hund','Katze','Elefant','Pinguin','Giraffe','Hai','Affe','Pferd','Löwe','Schlange','Kuh','Eule','Krokodil','Hamster','Delfin'],
+'Berufe':['Arzt','Lehrerin','Polizist','Koch','Pilotin','Feuerwehrmann','Friseur','Bäuerin','Mechaniker','YouTuber','Astronautin','Kellner','Bauarbeiter','DJ'],
+'Dinge':['Handy','Regenschirm','Zahnbürste','Fahrrad','Kopfhörer','Spiegel','Kerze','Schlüssel','Sofa','Kühlschrank','Rucksack','Brille','Fernbedienung','Staubsauger']
+};
+
+const EXTRA=['Geburtstag','Zahnfee','Achterbahn','Selfie','Schneemann','Vampir','Zauberer','Muskelkater','Stau','Weihnachtsmann','Hochzeit','Karaoke','Fallschirm','Gewitter','Pyjama','WLAN','Ketchup','Sonnenbrand','Feuerwerk','Pirat','Dinosaurier','Roboter','Einhorn','Mikrowelle','Trampolin','Zombie','Detektiv','Kaugummi','Weltraum','Schatzkarte','Hängematte','Jetlag','Tattoo','Lagerfeuer','Rolltreppe','Ninja','Gespenst','Hausaufgaben','Wecker','Taschenlampe','Bodybuilder','Surfen','Schlittschuh','Kaktus','Vulkan','Regenbogen','Leuchtturm','Zahnspange','Zirkus','Baustelle','Grillparty','Seifenblase','Schluckauf','Spinnennetz','Sonnenbrille','Geisterbahn','Fußball','Tanzfläche','Schneeballschlacht','Kissenschlacht','Wäscheleine','Kuckucksuhr','Meerjungfrau','Ritter','Burg','Flaschenpost','Gartenzwerg','Hula-Hoop','Liegestütz','Kopfstand','Zebrastreifen','Taxi','U-Boot','Hubschrauber','Fahrstuhl','Sandburg','Hotdog','Zuckerwatte','Wasserrutsche','Tauchen','Bergsteigen','Yoga','Boxen','Schach','Mundharmonika','Schlagzeug','Dirigent','Influencer','Supermarktkasse','Strafzettel','Liebesbrief','Prinzessin','Superheld','Alien','Mumie','Werwolf','Schornsteinfeger','Clown','Zauberstab'];
+const WORDS=[...new Set([...Object.values(SPY).flat(),...EXTRA])];
+
+const WHO=['im Zombie-Film als Erstes sterben?','aus Versehen eine Nachricht an die falsche Person schicken?','irgendwann berühmt werden?','auf einer einsamen Insel am längsten überleben?','beim Kochen die Küche abfackeln?','24 Stunden ohne Handy nicht aushalten?','einen Lottogewinn in einer Woche verprassen?','beim Horrorfilm am lautesten schreien?','einen Promi heiraten?','beim Karaoke das Mikro nicht mehr hergeben?','sich in der eigenen Stadt verlaufen?','auf der Party als Erstes einschlafen?','ein Jahr lang nur Pizza essen?','bei einer Quizshow eine Million gewinnen?','den Geburtstag des besten Freundes vergessen?','ein Tattoo bereuen?','um 3 Uhr nachts Essen bestellen?','bei jeder Wette mitmachen?','Präsident oder Präsidentin werden?','bei einem Disney-Film heimlich weinen?','mit Tieren reden, als wären es Menschen?','im Urlaub den Flug verpassen?','eine Spinne mit bloßen Händen rausbringen?','die meisten Tabs im Browser offen haben?','einen eigenen YouTube-Kanal starten?','beim Brettspiel schummeln?','für ein Konzert ans andere Ende der Welt fliegen?','den letzten Bissen nehmen, ohne zu fragen?','auf einer Hochzeit eine Rede halten, die keiner vergisst?','die Hälfte vom Einkauf vergessen?','im Restaurant das Falsche bestellen und es trotzdem essen?','ein Haustier nach einem Essen benennen?','sich für eine Party drei Stunden lang fertig machen?','einen Streit gewinnen, obwohl er im Unrecht ist?','spontan auswandern?','mitten in der Nacht das Haus putzen?','sich beim Sport verletzen, noch bevor es losgeht?','die beste Ausrede für Zuspätkommen haben?','bei einer Talentshow mitmachen?','ein Geheimnis keine fünf Minuten behalten?'];
+
+const ICON={
+quiz:'<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="#ffd23f" stroke="#1d1a14" stroke-width="4"/><text x="36" y="51" text-anchor="middle" font-family="Lilita One" font-size="44" fill="#1d1a14">?</text></svg>',
+spy:'<svg viewBox="0 0 72 72"><path d="M10 34h52l-6-18H16z" fill="#ffd23f"/><rect x="4" y="32" width="64" height="6" rx="3" fill="#ffd23f"/><circle cx="23" cy="50" r="10" fill="none" stroke="#ffd23f" stroke-width="5"/><circle cx="49" cy="50" r="10" fill="none" stroke="#ffd23f" stroke-width="5"/><path d="M33 50q3-4 6 0" stroke="#ffd23f" stroke-width="4" fill="none"/></svg>',
+word:'<svg viewBox="0 0 72 72"><path d="M8 12h56a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H30l-14 12V50H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="#fff" stroke="#1d1a14" stroke-width="4"/><circle cx="22" cy="31" r="4" fill="#ff3d7f"/><circle cx="36" cy="31" r="4" fill="#ff3d7f"/><circle cx="50" cy="31" r="4" fill="#ff3d7f"/></svg>',
+est:'<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="#fff" stroke="#1d1a14" stroke-width="4"/><circle cx="36" cy="36" r="21" fill="#1d1a14"/><circle cx="36" cy="36" r="11" fill="#fff"/><circle cx="36" cy="36" r="4" fill="#ff3d7f"/></svg>',
+online:'<svg viewBox="0 0 72 72"><rect x="6" y="10" width="26" height="46" rx="5" fill="#fff" stroke="#1d1a14" stroke-width="4"/><rect x="40" y="16" width="26" height="46" rx="5" fill="#ffd23f" stroke="#1d1a14" stroke-width="4"/><path d="M22 30q14-12 28 0" stroke="#ff3d7f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="19" cy="46" r="3" fill="#1d1a14"/><circle cx="53" cy="52" r="3" fill="#1d1a14"/></svg>',
+who:'<svg viewBox="0 0 72 72"><circle cx="20" cy="22" r="10" fill="#2747ff"/><circle cx="52" cy="22" r="10" fill="#ff3d7f"/><circle cx="36" cy="52" r="12" fill="#ffd23f" stroke="#1d1a14" stroke-width="4"/><path d="M24 30l8 12M48 30l-8 12" stroke="#1d1a14" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+
+const GAMES=[
+{id:'online',name:'Online spielen',desc:'Jeder an seinem eigenen Handy, ohne Konto. Raum erstellen, Link schicken, los.',min:0},
+{id:'quiz',name:'Quiz',desc:'Wähle eine Kategorie und beantworte die Frage, bevor die Zeit abläuft.',min:1},
+{id:'spy',name:'Wer ist der Spion?',desc:'Alle kennen das geheime Wort, nur einer nicht. Findet ihn!',min:3},
+{id:'word',name:'Begriffe-Rennen',desc:'Erklären, vorspielen oder zeichnen. Zwei Teams gegen die Uhr.',min:2},
+{id:'est',name:'Schätz mal',desc:'Wie hoch, wie weit, wie viele? Wer am nächsten liegt, punktet.',min:2},
+{id:'who',name:'Wer würde eher …',desc:'Auf drei zeigen alle auf eine Person. Danach wird diskutiert.',min:2}
+];
+
+let S={view:'home',players:['Spieler 1','Spieler 2','Spieler 3'],opt:{cats:Object.keys(Q),rounds:5,timer:20,spyCat:'Zufall',spies:1,talk:4,mode:'Gemischt',wtime:60,wrounds:3,erounds:8,teams:null},g:null};
+try{const p=JSON.parse(localStorage.getItem('spieleabend-players'));if(Array.isArray(p)&&p.length)S.players=p.slice(0,12)}catch(e){}
+const saveP=()=>{try{localStorage.setItem('spieleabend-players',JSON.stringify(S.players))}catch(e){}};
+const P=i=>esc(S.players[i]??'');
+
+const bar=t=>`<div class="bar"><button data-act="home">← Menü</button><b>${t}</b></div>`;
+const timerHtml=()=>`<div class="tnum" id="tnum"></div><div class="timer"><i id="tbar"></i></div>`;
+const rankHtml=sc=>`<ol class="rank">${S.players.map((n,i)=>({n,s:sc[i]||0})).sort((a,b)=>b.s-a.s).map(r=>`<li><span>${esc(r.n)}</span><span>${r.s}</span></li>`).join('')}</ol>`;
+const pick=(key,vals,lab)=>`<div class="pick">${vals.map(v=>`<button data-act="set" data-k="${key}" data-v="${esc(v)}" class="${S.opt[key]==v?'on':''}">${esc(lab?lab(v):v)}</button>`).join('')}</div>`;
+
+/* ---------- Ansichten ---------- */
+const V={};
+V.home=()=>`
+<header class="top"><div><h1>Spieleabend</h1><p>Fünf Partyspiele für dich und deine Freunde. Ein Handy reicht, ihr gebt es einfach weiter.</p></div></header>
+<section class="box"><h2>Wer spielt mit?</h2>
+<div class="chips">${S.players.map((n,i)=>`<span class="chip">${esc(n)}<button data-act="del" data-i="${i}" aria-label="${esc(n)} entfernen">×</button></span>`).join('')||'<span class="note">Noch niemand dabei.</span>'}</div>
+<form id="addf" class="row"><input id="pname" maxlength="16" placeholder="Name eingeben" autocomplete="off"><button class="blue" ${S.players.length>=12?'disabled':''}>Dazu</button></form>
+<p class="note">${S.players.length} von max. 12 Spielern</p></section>
+<section class="games">${GAMES.map(g=>`<button class="tile t-${g.id}" data-act="open" data-g="${g.id}" ${S.players.length<g.min?'disabled':''}>${ICON[g.id]}<span><h3>${g.name}</h3><p>${g.desc}</p><small>${S.players.length<g.min?`Braucht mindestens ${g.min} Spieler`:(g.min?`ab ${g.min} Spieler${g.min>1?'n':''}`:'Freunde öffnen einfach deinen Link')}</small></span></button>`).join('')}</section>
+<p class="foot">Tipp: Tippe einen Namen ein und drücke Enter. Die Namen bleiben gespeichert.</p>`;
+
+/* Quiz */
+V.quizSetup=()=>bar('Quiz')+`<div class="stage"><h2>Quiz einstellen</h2>
+<div class="opt"><h3>Kategorien</h3><div class="pick">${Object.keys(Q).map(c=>`<button data-act="cat" data-v="${esc(c)}" class="${S.opt.cats.includes(c)?'on':''}">${esc(c)}</button>`).join('')}</div></div>
+<div class="opt"><h3>Fragen pro Spieler</h3>${pick('rounds',[3,5,8])}</div>
+<div class="opt"><h3>Zeit pro Frage</h3>${pick('timer',[0,10,20,30],v=>v?v+' Sek.':'Ohne Zeit')}</div>
+<button class="pri wide" data-act="quizStart" ${S.opt.cats.length?'':'disabled'}>Los geht's</button></div>`;
+V.quiz=()=>{const g=S.g;
+ if(g.phase==='end')return bar('Quiz')+`<div class="stage"><h2>${P(winner(g.sc))} gewinnt!</h2>${rankHtml(g.sc)}<div class="row" style="justify-content:center"><button class="pri" data-act="quizStart">Nochmal</button><button data-act="home">Anderes Spiel</button></div></div>`;
+ const head=`<span class="lbl">Runde ${g.round} von ${g.rounds}</span>`;
+ if(g.phase==='pick')return bar('Quiz')+`<div class="stage">${head}<h2 style="margin-top:14px">${P(g.turn)} ist dran!</h2><p>Wähle eine Kategorie:</p><div class="opts">${g.choices.map(c=>`<button class="blue" data-act="quizCat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+ const q=g.q;
+ if(g.phase==='ask')return bar('Quiz')+`<div class="stage">${head} <span class="lbl">${esc(g.cat)}</span><p class="note">${P(g.turn)} antwortet</p><div class="q">${esc(q[0])}</div>${g.end?timerHtml():''}<div class="opts">${g.opts.map((o,i)=>`<button data-act="quizAns" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+ const nx=nextTurn(g);
+ return bar('Quiz')+`<div class="stage">${head}<h2 style="margin-top:14px">${g.right?'Richtig! +1':g.pickI<0?'Zeit abgelaufen!':'Leider falsch'}</h2><div class="q">${esc(q[0])}</div><div class="opts">${g.opts.map((o,i)=>`<button class="${o===q[1]?'ok':i===g.pickI?'no':''}" tabindex="-1">${esc(o)}</button>`).join('')}</div><p></p><button class="pri wide" data-act="quizNext">${nx?`Weiter: ${P(nx.turn)} ist dran`:'Zum Ergebnis'}</button></div>`;
+};
+const winner=sc=>{let b=0;S.players.forEach((_,i)=>{if((sc[i]||0)>(sc[b]||0))b=i});return b};
+const nextTurn=g=>{let t=g.turn+1,r=g.round;if(t>=S.players.length){t=0;r++}return r>g.rounds?null:{turn:t,round:r}};
+const quizPick=()=>{const g=S.g;g.phase='pick';g.choices=shuf(S.opt.cats).slice(0,3)};
+
+/* Spion */
+V.spySetup=()=>bar('Wer ist der Spion?')+`<div class="stage"><h2>Spion einstellen</h2>
+<div class="opt"><h3>Thema der Wörter</h3>${pick('spyCat',['Zufall',...Object.keys(SPY)])}</div>
+<div class="opt"><h3>Anzahl Spione</h3>${pick('spies',S.players.length>=6?[1,2]:[1])}${S.players.length<6?'<p class="note">Zwei Spione gehen ab 6 Spielern.</p>':''}</div>
+<div class="opt"><h3>Diskussionszeit</h3>${pick('talk',[2,4,6,8],v=>v+' Min.')}</div>
+<p class="note" style="text-align:left">So geht's: Jeder schaut sich heimlich sein Wort an. Der Spion sieht nur das Thema. Dann stellt ihr euch reihum Fragen zum Wort, ohne es zu verraten. Am Ende zeigt ihr gleichzeitig auf den Verdächtigen.</p><p></p>
+<button class="pri wide" data-act="spyStart">Wörter verteilen</button></div>`;
+V.spy=()=>{const g=S.g,t='Wer ist der Spion?';
+ if(g.phase==='pass'){const isSpy=g.spies.includes(g.i);
+  return bar(t)+`<div class="stage"><span class="lbl">Spieler ${g.i+1} von ${S.players.length}</span>${g.shown?
+  `<h2 style="margin-top:14px">${P(g.i)}</h2>${isSpy?`<div class="secret spy"><div class="word">Du bist der Spion!</div><p>Thema: <b>${esc(g.cat)}</b>. Finde das Wort heraus, ohne aufzufliegen.</p></div>`:`<div class="secret"><p>Dein geheimes Wort</p><div class="word">${esc(g.word)}</div><p>Thema: ${esc(g.cat)}</p></div>`}<button class="pri wide" data-act="spyHide">Verstecken und weitergeben</button>`:
+  `<h2 style="margin-top:14px">Gib das Handy an<br>${P(g.i)}</h2><p>Nur ${P(g.i)} darf jetzt hinschauen!</p><button class="blue wide" data-act="spyShow">Ich bin ${P(g.i)}: zeigen</button>`}</div>`;}
+ if(g.phase==='talk')return bar(t)+`<div class="stage"><h2>Fragerunde!</h2><p>${P(g.starter)} fängt an und stellt jemandem eine Frage zum Wort. Wer gefragt wurde, fragt als Nächstes.</p>${timerHtml()}<button class="pri wide" data-act="spyVote">Jetzt abstimmen</button><p class="hint">Spion-Tipp: Wenn du das Wort erraten hast, darfst du es jederzeit laut sagen. Liegst du richtig, gewinnst du sofort.</p></div>`;
+ if(g.phase==='vote')return bar(t)+`<div class="stage"><h2>Abstimmung</h2><p class="q">Auf drei zeigen alle gleichzeitig auf ${g.spies.length>1?'einen Verdächtigen':'den Verdächtigen'}!</p><p>Eins … zwei … drei!</p><button class="pri wide" data-act="spyReveal">Auflösen</button></div>`;
+ return bar(t)+`<div class="stage"><h2>${g.spies.length>1?'Die Spione waren':'Der Spion war'}</h2><div class="secret spy"><div class="word">${g.spies.map(P).join(' & ')}</div></div><p>Das Wort war <b>${esc(g.word)}</b>.</p><p class="note">Habt ihr richtig gezeigt, gewinnen alle anderen. Sonst gewinnt der Spion.</p><p></p><div class="row" style="justify-content:center"><button class="pri" data-act="spyStart">Neue Runde</button><button data-act="home">Anderes Spiel</button></div></div>`;
+};
+
+/* Begriffe-Rennen */
+const makeTeams=()=>{const s=shuf(S.players.map((_,i)=>i));S.opt.teams=[s.filter((_,i)=>i%2==0),s.filter((_,i)=>i%2==1)]};
+const teamOk=()=>{const t=S.opt.teams;return t&&t.flat().length===S.players.length&&t.flat().every(i=>i<S.players.length)};
+const MODES={'Erklären':'erklärt','Pantomime':'spielt vor','Zeichnen':'zeichnet'};
+V.wordSetup=()=>{if(!teamOk())makeTeams();const t=S.opt.teams;return bar('Begriffe-Rennen')+`<div class="stage"><h2>Begriffe-Rennen</h2>
+<div class="opt"><h3>Teams</h3><div class="teams"><div><b>Team Blau</b><br>${t[0].map(P).join(', ')}</div><div><b>Team Pink</b><br>${t[1].map(P).join(', ')}</div></div><p></p><button data-act="shuffleTeams">Teams neu mischen</button></div>
+<div class="opt"><h3>Art</h3>${pick('mode',['Gemischt','Erklären','Pantomime','Zeichnen'])}<p class="note">Erklären: ohne das Wort oder Teile davon zu sagen. Pantomime: ohne Geräusche. Zeichnen: Stift und Papier bereitlegen, keine Buchstaben.</p></div>
+<div class="opt"><h3>Zeit pro Zug</h3>${pick('wtime',[45,60,90],v=>v+' Sek.')}</div>
+<div class="opt"><h3>Züge pro Team</h3>${pick('wrounds',[2,3,4,6])}</div>
+<button class="pri wide" data-act="wordStart">Los geht's</button></div>`};
+const TN=['Team Blau','Team Pink'];
+const curP=g=>{const tm=S.opt.teams[g.team];return tm.length?tm[g.pi[g.team]%tm.length]:null};
+const wMode=g=>S.opt.mode==='Gemischt'?g.cmode:S.opt.mode;
+V.word=()=>{const g=S.g,t='Begriffe-Rennen',sc=`<div class="score2"><div style="background:var(--blue);color:#fff">Blau ${g.score[0]}</div><div style="background:var(--pink);color:#fff">Pink ${g.score[1]}</div></div>`;
+ if(g.phase==='end'){const w=g.score[0]===g.score[1]?'Unentschieden!':TN[g.score[0]>g.score[1]?0:1]+' gewinnt!';return bar(t)+`<div class="stage"><h2>${w}</h2>${sc}<div class="row" style="justify-content:center"><button class="pri" data-act="wordStart">Nochmal</button><button data-act="home">Anderes Spiel</button></div></div>`}
+ const cp=curP(g),who=cp==null?'Jemand aus dem Team':P(cp);
+ if(g.phase==='ready')return bar(t)+`<div class="stage">${sc}<span class="lbl">Zug ${g.round} von ${g.rounds}</span><h2 style="margin-top:14px">${TN[g.team]} ist dran</h2><p class="q">${who} ${S.opt.mode==='Gemischt'?'ist dran':MODES[S.opt.mode]}. Die anderen im Team raten!</p><p>Nur ${who} schaut aufs Handy.</p><button class="pri wide" data-act="wordGo">Start (${S.opt.wtime} Sek.)</button></div>`;
+ if(g.phase==='play')return bar(t)+`<div class="stage"><span class="lbl">${TN[g.team]} · ${esc(wMode(g))}</span>${timerHtml()}<div class="word">${esc(g.deck[g.wi%g.deck.length])}</div><p>Erraten: <b>${g.got.length}</b></p><div class="opts"><button data-act="wordSkip">Überspringen</button><button class="ok" data-act="wordOk">Richtig!</button></div></div>`;
+ return bar(t)+`<div class="stage"><h2>Zeit um! +${g.got.length}</h2><div class="got">${g.got.map(w=>`<span>${esc(w)}</span>`).join('')}${g.skip.map(w=>`<span class="s">${esc(w)}</span>`).join('')}</div>${sc}<button class="pri wide" data-act="wordNext">Weiter</button></div>`;
+};
+
+/* Schätz mal */
+V.estSetup=()=>bar('Schätz mal')+`<div class="stage"><h2>Schätz mal</h2><p>Jede Frage hat eine Zahl als Antwort. Alle schreiben ihre Schätzung auf einen Zettel oder sagen sie laut. Wer am nächsten dran ist, bekommt den Punkt.</p>
+<div class="opt"><h3>Anzahl Fragen</h3>${pick('erounds',[5,8,12,20])}</div>
+<button class="pri wide" data-act="estStart">Los geht's</button></div>`;
+V.est=()=>{const g=S.g,t='Schätz mal';
+ if(g.phase==='end')return bar(t)+`<div class="stage"><h2>${P(winner(g.sc))} schätzt am besten!</h2>${rankHtml(g.sc)}<div class="row" style="justify-content:center"><button class="pri" data-act="estStart">Nochmal</button><button data-act="home">Anderes Spiel</button></div></div>`;
+ const q=g.deck[g.i],head=`<span class="lbl">Frage ${g.i+1} von ${g.deck.length}</span>`;
+ if(g.phase==='q')return bar(t)+`<div class="stage">${head}<div class="q">${esc(q[0])}</div><p>Alle schreiben jetzt ihre Schätzung auf!</p><button class="pri wide" data-act="estShow">Auflösen</button></div>`;
+ return bar(t)+`<div class="stage">${head}<div class="q">${esc(q[0])}</div><div class="secret"><div class="word">${esc(q[1])}</div>${q[2]?`<p>${esc(q[2])}</p>`:''}</div><h3>Wer lag am nächsten?</h3><div class="pick" style="margin-top:12px">${S.players.map((n,i)=>`<button data-act="estWin" data-i="${i}">${esc(n)}</button>`).join('')}<button data-act="estWin" data-i="-1">Keiner</button></div></div>`;
+};
+
+/* Wer würde eher */
+V.who=()=>{const g=S.g;return bar('Wer würde eher …')+`<div class="stage"><span class="lbl">Karte ${g.i%g.deck.length+1} von ${g.deck.length}</span><h2 style="margin-top:16px">Wer würde eher …</h2><div class="q" style="font-size:clamp(26px,5vw,38px)">${esc(g.deck[g.i%g.deck.length])}</div><p>Auf drei zeigen alle auf eine Person. Wer die meisten Finger abbekommt, muss erklären, warum alle falsch liegen.</p><div class="opts"><button data-act="whoNext" class="pri">Nächste Karte</button></div></div>`};
+
+/* ---------- Online (jeder am eigenen Gerät) ---------- */
+const ON={room:null,st:'idle',code:'',err:'',peers:[],G:null,act:null,name:'',ends:{},hostEnd:0,deck:[],right:'',peek:false,qn:5};
+try{ON.name=localStorage.getItem('spieleabend-name')||''}catch(e){}
+const players=()=>ON.peers.filter(p=>p.kind==='viewer'&&p.presence&&typeof p.presence.name==='string'&&p.presence.name.trim());
+const pname=p=>String(p.presence.name).slice(0,16);
+const meP=()=>ON.peers.find(p=>p.sameTab);
+const hostInfo=()=>{let b=null;for(const p of ON.peers){const g=p.presence&&p.presence.game;if(g&&typeof g==='object'&&typeof g.t==='number'&&typeof g.id==='string'&&(!b||g.t>b.g.t))b={p,g}}return b};
+const curG=()=>ON.G||hostInfo()?.g||null;
+const nm=(G,peer)=>esc(String((G.names&&G.names[peer])||'Jemand').slice(0,16));
+const isMine=peer=>{const m=meP();return m&&m.peer===peer};
+const myPeer=()=>meP()?.peer||'';
+const stepKey=G=>G.type==='quiz'&&G.phase==='q'?'q'+G.qn:G.type==='spy'&&G.phase==='vote'?'v':G.type==='who'&&G.phase==='vote'?'c'+G.cn:null;
+const joined=()=>!!(meP()?.presence?.name);
+const pres=patch=>{if(ON.room)ON.room.presence(patch).catch(()=>{})};
+const push=()=>{pres({game:ON.G});render()};
+const joinRoom=()=>{};
+const leaveRoom=()=>{ON.G=null;ON.act=null;netClose();ON.st='idle';ON.code='';ON.join='';try{history.replaceState(null,'',location.pathname)}catch(e){}};
+
+function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=stepKey(G);
+ for(const p of ps){if(G.names[p.peer]!==pname(p)){G.names[p.peer]=pname(p);ch=true}
+  if(!k)continue;const a=p.sameTab?ON.act:p.presence.act;if(!a||a.g!==G.id||a.k!==k)continue;
+  if(G.type==='quiz'){if(!(p.peer in G.ans)&&Number.isInteger(a.v)&&a.v>=0&&a.v<4){G.ans[p.peer]=a.v;G.ord.push(p.peer);ch=true}}
+  else{const cand=G.type==='spy'?G.ps:ps.map(x=>x.peer);if(G.type==='spy'&&!G.ps.includes(p.peer))continue;
+   if(typeof a.v==='string'&&cand.includes(a.v)&&G.votes[p.peer]!==a.v){G.votes[p.peer]=a.v;ch=true}}}
+ if(G.type==='quiz'&&G.phase==='q'&&ps.length&&ps.every(p=>p.peer in G.ans)){quizReveal();ch=true}
+ if(ch)push()}
+
+function hostStart(type){const ps=players(),G={t:Date.now(),id:Math.random().toString(36).slice(2,9),type,names:{}};ps.forEach(p=>G.names[p.peer]=pname(p));ON.G=G;
+ if(type==='quiz'){ON.deck=shuf(Object.entries(Q).flatMap(([c,a])=>a.map(q=>[c,q]))).slice(0,ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
+ if(type==='spy'){const cat=rnd(Object.keys(SPY));G.cat=cat;G.word=rnd(SPY[cat]);G.ps=ps.map(p=>p.peer);G.spies=shuf(G.ps).slice(0,G.ps.length>=6?2:1);G.starter=rnd(G.ps);G.phase='show';G.votes={}}
+ if(type==='who'){ON.deck=shuf(WHO);G.cn=0;G.card=ON.deck[0];G.phase='vote';G.votes={}}
+ ON.act=null;ON.peek=false;pres({act:null});push()}
+function quizQ(){const G=ON.G,[c,q]=ON.deck[G.qn];G.cat=c;G.q=q[0];G.opts=shuf(q.slice(1));ON.right=q[1];G.ri=-1;G.ans={};G.ord=[];G.gain={};G.phase='q';G.dur=20;ON.hostEnd=Date.now()+G.dur*1000+800}
+function quizReveal(){const G=ON.G;G.ri=G.opts.indexOf(ON.right);G.phase='r';let first=true;
+ for(const p of G.ord){const ok=G.ans[p]===G.ri;const pts=ok?(first?15:10):0;if(ok)first=false;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}
+ for(const p of players())if(!(p.peer in G.sc))G.sc[p.peer]=G.sc[p.peer]||0}
+
+function onRoom(){const h=hostInfo();if(ON.G&&h&&!h.p.sameTab&&h.g.t>ON.G.t){ON.G=null;pres({game:null})}
+ const G=curG();if(ON.act&&G&&ON.act.g!==G.id)ON.act=null;
+ if(ON.G)hostStep();if(S.view==='online')render()}
+
+const tally=G=>{const c={};Object.values(G.votes).forEach(v=>c[v]=(c[v]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+const onRank=(G,sc)=>`<ol class="rank">${Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([p,s])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}${isMine(p)?' (du)':''}</span><span>${s}</span></li>`).join('')}</ol>`;
+const hostBtns=(G,html)=>ON.G?`<div class="row" style="justify-content:center;margin-top:16px">${html}</div>`:`<p class="hint">Warte auf ${nm(G,hostInfo()?.p.peer)}, der das Spiel leitet …</p>`;
+const lobbyBtn='<button data-act="oLobby">Zur Lobby</button>';
+
+V.online=()=>{const t=bar('Online spielen');
+ const er=ON.err?`<p class="err">${esc(ON.err)}</p>`:'';
+ if(ON.st==='idle'||ON.st==='err')return t+`<div class="stage"><h2>Online spielen</h2><p>Jeder spielt an seinem eigenen Handy. Kein Konto, keine App, nur ein Link.</p>${er}
+ <div class="opt"><h3>Dein Name</h3><div class="row"><input id="oname" maxlength="16" placeholder="Dein Name" value="${esc(ON.name)}" autocomplete="off"></div></div>
+ ${ON.join?`<div class="opt"><h3>Raum ${esc(ON.join)}</h3><button class="pri wide" data-act="oJoin">Beitreten</button></div>`:''}
+ <div class="opt"><h3>${ON.join?'Oder einen eigenen Raum':'Neuen Raum erstellen'}</h3><button class="${ON.join?'':'pri '}wide" data-act="oCreate">Raum erstellen</button><p class="note">Du bekommst einen Link, den du deinen Freunden schickst.</p></div>
+ <div class="opt"><h3>Code von Freunden?</h3><div class="row"><input id="ocode" maxlength="4" placeholder="z. B. K7QF" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button class="blue" data-act="oJoinCode">Beitreten</button></div></div></div>`;
+ if(ON.st==='conn'||!joined())return t+`<div class="stage"><h2>Verbinde …</h2><p>Einen Moment.</p></div>`;
+ const G=curG();if(G)return t+onGame(G);
+ const ps=players(),n=ps.length;
+ return t+`<div class="stage"><span class="lbl">Raumcode</span><div class="word" style="letter-spacing:.08em">${esc(ON.code)}</div><p>Schick deinen Freunden diesen Link. Sie öffnen ihn am Handy und sind drin:</p><p class="link">${esc(roomLink())}</p><div class="row" style="justify-content:center"><button class="blue" data-act="oCopy">${ON.copied?'Kopiert!':'Link kopieren'}</button>${navigator.share?'<button data-act="oShare">Teilen …</button>':''}</div><h2 style="margin-top:26px">Lobby</h2><p>${n} ${n===1?'Person ist':'Leute sind'} im Raum.</p>
+ <div class="chips" style="justify-content:center">${ps.map(p=>`<span class="chip ${p.sameTab?'me':''}" style="padding-right:14px">${esc(pname(p))}${p.sameTab?' (du)':''}</span>`).join('')}</div>
+ <div class="opt"><h3>Quiz: alle antworten gleichzeitig</h3>${`<div class="pick">${[5,10,15].map(v=>`<button data-act="oQn" data-v="${v}" class="${ON.qn===v?'on':''}">${v} Fragen</button>`).join('')}</div>`}<p></p><button class="blue wide" data-act="oStart" data-v="quiz" ${n<1?'disabled':''}>Quiz starten</button></div>
+ <div class="opt"><h3>Wer ist der Spion? (ab 3)</h3><button class="blue wide" data-act="oStart" data-v="spy" ${n<3?'disabled':''}>Spion starten</button></div>
+ <div class="opt"><h3>Wer würde eher … (ab 2)</h3><button class="blue wide" data-act="oStart" data-v="who" ${n<2?'disabled':''}>Wer würde eher starten</button></div>
+ <p class="note">Wer ein Spiel startet, leitet es. Die anderen sehen es sofort auf ihrem Handy.</p></div>`};
+
+function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===stepKey(G)?ON.act.v:null,ps=players();
+ if(G.type==='quiz'){const head=`<span class="lbl">Frage ${G.qn+1} von ${G.total}</span> <span class="lbl">${esc(G.cat)}</span>`;
+  if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="quiz">Neues Quiz</button>${lobbyBtn}`)}</div>`}
+  if(G.phase==='q'){const done=Object.keys(G.ans).length;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${timerHtml()}<div class="opts">${G.opts.map((o,i)=>`<button data-act="oAns" data-i="${i}" class="${mine===i?'sel':''}" ${mine!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div><p class="hint">${mine!=null?'Antwort gesendet. ':''}${done} von ${ps.length} haben geantwortet</p>${ON.G?`<button data-act="oReveal">Auflösen</button>`:''}</div>`}
+  const myI=G.ans[me],g=G.gain[me]||0;
+  return `<div class="stage">${head}<h2 style="margin-top:12px">${myI==null?'Keine Antwort':g?`Richtig! +${g}`:'Leider falsch'}</h2><div class="q">${esc(G.q)}</div><div class="opts">${G.opts.map((o,i)=>`<button tabindex="-1" class="${i===G.ri?'ok':i===myI?'no':''}">${esc(o)}</button>`).join('')}</div><p class="note">Schnellste richtige Antwort: +15, sonst +10.</p>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri wide" data-act="oNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
+ if(G.type==='spy'){
+  if(!G.ps.includes(me)&&G.phase!=='reveal')return `<div class="stage"><h2>Runde läuft schon</h2><p>Du bist in der nächsten Runde dabei.</p></div>`;
+  if(G.phase==='show'){const spy=G.spies.includes(me);return `<div class="stage"><h2>Dein Geheimnis</h2>${ON.peek?(spy?`<div class="secret spy"><div class="word">Du bist der Spion!</div><p>Thema: <b>${esc(G.cat)}</b>. Finde das Wort heraus, ohne aufzufliegen.</p></div>`:`<div class="secret"><p>Dein geheimes Wort</p><div class="word">${esc(G.word)}</div><p>Thema: ${esc(G.cat)}</p></div>`):`<div class="secret"><div class="word">?</div><p>Nur kurz anschauen, damit keiner mitliest.</p></div>`}<button class="${ON.peek?'':'blue'} wide" data-act="oPeek">${ON.peek?'Verstecken':'Anzeigen'}</button><p class="q" style="font-size:20px">${nm(G,G.starter)} fängt an und stellt jemandem eine Frage zum Wort.</p><p class="hint">Der Spion darf jederzeit laut raten. Liegt er richtig, gewinnt er sofort.</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="vote">Abstimmung starten</button>`)}</div>`}
+  if(G.phase==='vote')return `<div class="stage"><h2>Wer ist der Spion?</h2><p>Tippe auf deinen Verdächtigen.</p><div class="pick">${G.ps.filter(p=>p!==me).map(p=>`<button data-act="oVote" data-v="${esc(p)}" class="${mine===p?'sel':''}">${nm(G,p)}</button>`).join('')}</div><p class="hint">${Object.keys(G.votes).length} von ${G.ps.length} haben abgestimmt</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="reveal">Auflösen</button>`)}</div>`;
+  const tl=tally(G),caught=tl.length&&G.spies.includes(tl[0][0])&&(tl.length<2||tl[1][1]<tl[0][1]);
+  return `<div class="stage"><h2>${caught?'Erwischt!':'Der Spion gewinnt!'}</h2><div class="secret spy"><p>${G.spies.length>1?'Die Spione waren':'Der Spion war'}</p><div class="word">${G.spies.map(p=>nm(G,p)).join(' & ')}</div></div><p>Das Wort war <b>${esc(G.word)}</b>.</p><ol class="rank">${tl.map(([p,c])=>`<li><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${hostBtns(G,`<button class="pri" data-act="oStart" data-v="spy">Neue Runde</button>${lobbyBtn}`)}</div>`}
+ const cand=G.phase==='vote'?ps:[];
+ if(G.phase==='vote')return `<div class="stage"><span class="lbl">Karte ${G.cn+1}</span><h2 style="margin-top:14px">Wer würde eher …</h2><div class="q">${esc(G.card)}</div><div class="pick">${cand.map(p=>`<button data-act="oVote" data-v="${esc(p.peer)}" class="${mine===p.peer?'sel':''}">${esc(pname(p))}${p.sameTab?' (du)':''}</button>`).join('')}</div><p class="hint">${Object.keys(G.votes).length} von ${ps.length} haben abgestimmt. Die Stimmen sind geheim, bis aufgelöst wird.</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="reveal">Auflösen</button>${lobbyBtn}`)}</div>`;
+ const tl=tally(G);
+ return `<div class="stage"><span class="lbl">Karte ${G.cn+1}</span><h2 style="margin-top:14px">Wer würde eher …</h2><div class="q">${esc(G.card)}</div><ol class="rank">${tl.map(([p,c])=>`<li class="${isMine(p)?'me':''}"><span>${nm(G,p)}</span><span>${c}</span></li>`).join('')||'<li><span>Keine Stimmen</span><span>0</span></li>'}</ol>${tl.length?`<p>${nm(G,tl[0][0])} muss erklären, warum!</p>`:''}${hostBtns(G,`<button class="pri wide" data-act="oNextCard">Nächste Karte</button>${lobbyBtn}`)}</div>`}
+
+const sendAct=(k,v)=>{const G=curG();if(!G)return;ON.act={g:G.id,k,v};pres({act:ON.act});if(ON.G)hostStep()};
+
+/* ---------- Verbindung über Raumcode (PeerJS, ohne Konto) ---------- */
+const PRE='spieleabend-v1-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const newCode=()=>Array.from({length:4},()=>ABC[Math.random()*ABC.length|0]).join('');
+let NET=null;
+function netClose(){if(NET){NET.dead=true;try{NET.peer.destroy()}catch(e){}}NET=null;ON.room=null;ON.peers=[]}
+function makeRoom(code,hub){return new Promise((res,rej)=>{
+ if(!window.Peer){rej('lib');return}
+ const n={dead:false,hub,code,mine:{},cb:null,pres:{},conns:{},my:''};
+ const deliver=list=>{if(n.dead)return;ON.peers=Object.freeze(list.map(x=>Object.freeze({peer:x.peer,by:null,isMe:x.peer===n.my,sameTab:x.peer===n.my,kind:'viewer',guest:false,presence:Object.freeze(x.presence||{}),updatedAt:Date.now()})));onRoom()};
+ const bcast=()=>{const l=Object.entries(n.pres).map(([peer,presence])=>({peer,presence}));for(const c of Object.values(n.conns)){try{c.send({t:'l',l})}catch(e){}}deliver(l)};
+ const room={presence:async patch=>{for(const k in patch){if(patch[k]===null)delete n.mine[k];else n.mine[k]=patch[k]}
+   if(hub){n.pres[n.my]={...n.mine};bcast()}else if(n.conn&&n.conn.open)n.conn.send({t:'p',p:n.mine})}};
+ const peer=hub?new Peer(PRE+code):new Peer();n.peer=peer;
+ const fail=why=>{if(n.dead)return;if(!n.ok){n.dead=true;try{peer.destroy()}catch(e){}rej(why)}else{ON.st='err';ON.err=why==='closed'?'Der Raum wurde geschlossen. Wer ihn erstellt hat, hat die Seite verlassen.':'Die Verbindung ist abgebrochen.';netClose();render()}};
+ peer.on('error',e=>{if(e&&e.type==='peer-unavailable')fail('nocode');else if(e&&e.type==='unavailable-id')fail('taken');else if(e&&(e.type==='network'||e.type==='server-error'||e.type==='socket-error'||e.type==='socket-closed')){if(!n.ok)fail('net')}else fail('net')});
+ peer.on('disconnected',()=>{if(!n.dead)try{peer.reconnect()}catch(e){}});
+ peer.on('open',id=>{n.my=id;
+  if(hub){n.ok=true;n.pres[id]={};
+   peer.on('connection',c=>{c.on('open',()=>{n.conns[c.peer]=c;n.pres[c.peer]=n.pres[c.peer]||{};bcast()});
+    c.on('data',m=>{if(m&&m.t==='p'&&m.p&&typeof m.p==='object'&&JSON.stringify(m.p).length<8000){n.pres[c.peer]=m.p;bcast()}});
+    c.on('close',()=>{delete n.conns[c.peer];delete n.pres[c.peer];bcast()})});
+   res({room,n})}
+  else{const c=peer.connect(PRE+code,{reliable:true});n.conn=c;
+   const to=setTimeout(()=>fail('nocode'),12000);
+   c.on('open',()=>{clearTimeout(to);n.ok=true;res({room,n})});
+   c.on('data',m=>{if(m&&m.t==='l'&&Array.isArray(m.l))deliver(m.l.filter(x=>x&&typeof x.peer==='string'))});
+   c.on('close',()=>fail('closed'))}});
+})}
+async function netStart(hub,code){
+ const name=(document.getElementById('oname')?.value||'').trim().slice(0,16);
+ if(!name){ON.err='Bitte gib zuerst deinen Namen ein.';render();return}
+ ON.name=name;try{localStorage.setItem('spieleabend-name',name)}catch(e){}
+ if(!hub){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(code.length!==4){ON.err='Der Raumcode hat 4 Zeichen.';render();return}}
+ ON.st='conn';ON.err='';render();
+ for(let tries=0;tries<4;tries++){const c=hub?newCode():code;
+  try{const {room,n}=await makeRoom(c,hub);NET=n;ON.room=room;ON.code=c;ON.st='ok';try{history.replaceState(null,'','#'+c)}catch(e){}room.presence({name:ON.name});render();return}
+  catch(why){if(why==='taken'&&hub)continue;ON.st='idle';ON.err=why==='nocode'?'Diesen Raum gibt es nicht (mehr). Prüf den Code.':why==='lib'?'Die Verbindung konnte nicht geladen werden. Bist du online?':'Verbindung fehlgeschlagen. Versuch es nochmal.';render();return}}
+ ON.st='idle';ON.err='Verbindung fehlgeschlagen. Versuch es nochmal.';render()}
+const roomLink=()=>location.origin+location.pathname+'#'+ON.code;
+
+
+/* ---------- Timer ---------- */
+const startTimer=sec=>{S.g.end=Date.now()+sec*1000;S.g.dur=sec};
+setInterval(()=>{
+ if(ON.G&&ON.G.type==='quiz'&&ON.G.phase==='q'&&Date.now()>ON.hostEnd){quizReveal();push()}
+ let g=S.g;if(S.view==='online'){const G=curG();g=null;if(G&&G.type==='quiz'&&G.phase==='q'){const k=G.id+':'+G.qn;ON.ends[k]=ON.ends[k]||Date.now()+G.dur*1000;g={end:ON.ends[k],dur:G.dur,on:1}}}
+ if(!g||!g.end)return;const left=Math.max(0,g.end-Date.now()),n=document.getElementById('tnum'),b=document.getElementById('tbar');
+ if(n){const s=Math.ceil(left/1000);n.textContent=s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:s}
+ if(b)b.style.width=(left/(g.dur*1000)*100)+'%';
+ if(left<=0&&!g.on){g.end=0;timeUp()}},150);
+const timeUp=()=>{const g=S.g;
+ if(S.view==='quiz'&&g.phase==='ask'){answer(-1)}
+ else if(S.view==='spy'&&g.phase==='talk'){g.phase='vote';render()}
+ else if(S.view==='word'&&g.phase==='play'){g.phase='sum';render()}};
+const answer=i=>{const g=S.g;g.end=0;g.pickI=i;g.right=i>=0&&g.opts[i]===g.q[1];if(g.right)g.sc[g.turn]=(g.sc[g.turn]||0)+1;g.phase='fb';render()};
+
+/* ---------- Aktionen ---------- */
+const A={
+home(){if(S.view==='online')leaveRoom();S.view='home';S.g=null},
+oCreate(){netStart(true);return 1},
+oJoin(){netStart(false,ON.join);return 1},
+oJoinCode(){netStart(false,document.getElementById('ocode').value);return 1},
+oCopy(){const l=roomLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>{ON.copied=1;render();setTimeout(()=>{ON.copied=0;render()},2000)}).catch(()=>{});return 1},
+oShare(){navigator.share({title:'Spieleabend',text:'Komm in meinen Spieleraum!',url:roomLink()}).catch(()=>{});return 1},
+oQn(e){ON.qn=+e.dataset.v},
+oStart(e){hostStart(e.dataset.v);return 1},
+oAns(e){sendAct('q'+curG().qn,+e.dataset.i)},
+oVote(e){const G=curG();sendAct(stepKey(G),e.dataset.v)},
+oPeek(){ON.peek=!ON.peek},
+oReveal(){if(ON.G){quizReveal();push()}return 1},
+oNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;quizQ()}ON.act=null;push();return 1},
+oPhase(e){const G=ON.G;if(!G)return;G.phase=e.dataset.v;if(G.phase==='vote')G.votes={};hostStep();push();return 1},
+oNextCard(){const G=ON.G;if(!G)return;G.cn++;G.card=ON.deck[G.cn%ON.deck.length];G.votes={};G.phase='vote';ON.act=null;push();return 1},
+oLobby(){ON.G=null;ON.act=null;pres({game:null,act:null})},
+del(e){S.players.splice(+e.dataset.i,1);S.opt.teams=null;saveP()},
+open(e){const id=e.dataset.g;S.g=null;if(id==='online'){S.view='online';joinRoom();return}if(id==='who'){S.g={deck:shuf(WHO),i:0};S.view='who'}else S.view=id+'Setup'},
+set(e){const k=e.dataset.k,v=e.dataset.v;S.opt[k]=isNaN(+v)?v:+v},
+cat(e){const c=e.dataset.v,a=S.opt.cats;S.opt.cats=a.includes(c)?a.filter(x=>x!==c):[...a,c]},
+quizStart(){S.g={sc:{},round:1,rounds:S.opt.rounds,turn:0,used:{}};S.view='quiz';quizPick()},
+quizCat(e){const g=S.g,c=e.dataset.v;let u=g.used[c]||[];if(u.length>=Q[c].length)u=[];const free=Q[c].map((_,i)=>i).filter(i=>!u.includes(i)),qi=rnd(free);g.used[c]=[...u,qi];g.cat=c;g.q=Q[c][qi];g.opts=shuf(g.q.slice(1));g.phase='ask';g.end=0;if(S.opt.timer)startTimer(S.opt.timer)},
+quizAns(e){answer(+e.dataset.i);return 1},
+quizNext(){const g=S.g,n=nextTurn(g);if(!n){g.phase='end';return}g.turn=n.turn;g.round=n.round;quizPick()},
+spyStart(){const cat=S.opt.spyCat==='Zufall'?rnd(Object.keys(SPY)):S.opt.spyCat;const n=Math.min(S.opt.spies,S.players.length>=6?2:1);S.g={cat,word:rnd(SPY[cat]),spies:shuf(S.players.map((_,i)=>i)).slice(0,n),i:0,shown:false,phase:'pass'};S.view='spy'},
+spyShow(){S.g.shown=true},
+spyHide(){const g=S.g;g.shown=false;g.i++;if(g.i>=S.players.length){g.phase='talk';g.starter=rnd(S.players.map((_,i)=>i));startTimer(S.opt.talk*60)}},
+spyVote(){S.g.end=0;S.g.phase='vote'},
+spyReveal(){S.g.phase='reveal'},
+shuffleTeams(){makeTeams()},
+wordStart(){if(!teamOk())makeTeams();S.g={team:0,round:1,rounds:S.opt.wrounds,score:[0,0],pi:[0,0],phase:'ready',deck:shuf(WORDS),wi:0,got:[],skip:[]};S.view='word'},
+wordGo(){const g=S.g;g.got=[];g.skip=[];g.cmode=rnd(Object.keys(MODES));g.phase='play';startTimer(S.opt.wtime)},
+wordOk(){const g=S.g;g.got.push(g.deck[g.wi%g.deck.length]);g.score[g.team]++;g.wi++;if(S.opt.mode==='Gemischt')g.cmode=rnd(Object.keys(MODES))},
+wordSkip(){const g=S.g;g.skip.push(g.deck[g.wi%g.deck.length]);g.wi++;if(S.opt.mode==='Gemischt')g.cmode=rnd(Object.keys(MODES))},
+wordNext(){const g=S.g;g.pi[g.team]++;if(g.team===1){g.round++}g.team=1-g.team;g.phase=g.round>g.rounds?'end':'ready'},
+estStart(){S.g={deck:shuf(EST).slice(0,S.opt.erounds),i:0,sc:{},phase:'q'};S.view='est'},
+estShow(){S.g.phase='a'},
+estWin(e){const g=S.g,i=+e.dataset.i;if(i>=0)g.sc[i]=(g.sc[i]||0)+1;g.i++;g.phase=g.i>=g.deck.length?'end':'q'},
+whoNext(){S.g.i++}
+};
+
+let lastK='';function render(){const G=S.view==='online'?curG():null,k=S.view+'|'+(S.g?.phase||'')+(S.g?.i??'')+'|'+(G?G.id+G.phase+(G.qn??G.cn??''):'');const f=document.activeElement?.id,fv=document.activeElement?.value;app.innerHTML=(V[S.view]||V.home)();if(k!==lastK){lastK=k;try{scrollTo(0,0)}catch(e){}}else if(f){const el=document.getElementById(f);if(el){if(el.tagName==='INPUT'&&fv!=null)el.value=fv;el.focus()}}window.claude?.hot?.snapshot?.(()=>S)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f&&!f(b))render()});
+document.addEventListener('submit',e=>{if(e.target.id==='onf'){e.preventDefault();const v=document.getElementById('oname').value.trim().slice(0,16);if(v){ON.name=v;try{localStorage.setItem('spieleabend-name',v)}catch(x){}joinRoom();render()}return}if(e.target.id!=='addf')return;e.preventDefault();const inp=document.getElementById('pname'),v=inp.value.trim().slice(0,16);if(v&&S.players.length<12){S.players.push(v);S.opt.teams=null;saveP();render();document.getElementById('pname').focus()}});
+
+const start=d=>{if(d&&d.view&&d.opt)S=d;if(S.view==='online')S.view='home';const h=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{4}$/.test(h)){ON.join=h;S.view='online'}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
