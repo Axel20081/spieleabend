@@ -278,7 +278,6 @@ est: [
 ['Wie viele Sekunden hat ein Tag?','86.400','',86400],
 ['In welchem Jahr wurde Facebook gegründet?','2004','',2004],
 ['In welchem Jahr kam die erste PlayStation in Europa heraus?','1995','',1995],
-['Wie viele Planeten hat unser Sonnensystem?','8','',8],
 ['Wie viele Saiten hat eine Konzertharfe?','47','',47],
 ['Wie viele Beine haben 12 Spinnen zusammen?','96','',96],
 ['Wie lang ist die Seine ungefähr (in km)?','rund 775 km','',775],
