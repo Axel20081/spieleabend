@@ -86,6 +86,7 @@ input{font:inherit;font-size:17px;border:3px solid var(--line);border-radius:14p
 </head>
 <body>
 <main id="app"><h1>Spieleabend</h1></main>
+<script src="data.js"></script>
 <script>
 {
 const app=document.getElementById('app');
@@ -133,7 +134,7 @@ const Q={
 ['Welches Tier begleitet Shrek?','Ein Esel','Ein Pferd','Ein Drache','Ein Hund'],
 ['Welcher Film über ein sinkendes Schiff gewann 11 Oscars?','Titanic','Poseidon','Waterworld','Der Sturm'],
 ['Wie heißt der Clownfisch, der in einem Pixar-Film gesucht wird?','Nemo','Dory','Marlin','Bubbles'],
-['Welches Instrument hat 88 Tasten?','Klavier','Akkordeon','Orgel','Keyboard-Gitarre']],
+['Welches Instrument hat 88 Tasten?','Klavier','Akkordeon','Orgel','Harfe']],
 'Sport':[
 ['Wie lang ist ein Marathon?','42,195 km','40 km','21,1 km','50 km'],
 ['Wie viele Ringe hat das olympische Symbol?','5','4','6','7'],
@@ -210,17 +211,16 @@ const EST=[
 ['Wie viele Sprachen werden weltweit gesprochen?','rund 7.000',''],
 ['Wie lang ist die Chinesische Mauer mit allen Abschnitten (in km)?','rund 21.000 km','Laut chinesischer Vermessung von 2012.'],
 ['Wie viele Einwohner hat Belgien ungefähr?','knapp 12 Millionen',''],
-['Wie viele Herzen schlagen in einem Regenwurm?','5 Herzpaare','Genauer: 5 Paare von „Herzen“ (Aortenbögen).'],
 ['Wie alt wurde die älteste nachgewiesene Person (in Jahren)?','122','Jeanne Calment aus Frankreich.'],
 ['Wie viele Stunden schläft eine Katze am Tag ungefähr?','12 bis 16 Stunden',''],
 ['Wie viele Kilometer ist es von Brüssel nach Berlin (Luftlinie)?','rund 650 km','']
 ];
 
 /* Zahlenwerte für Schätz mal online: [Wert, Einheit falls nicht in der Frage] */
-const EV=[[330],[27],[88],[2007],[11000],[32],[384400],[1969],[83,'in Millionen'],[40075],[8849],[1998],[8,'in Minuten'],[11],[54],[206],[5,'in Litern'],[7000],[21000],[11.8,'in Millionen'],[5,'Anzahl Herzpaare'],[122],[14,'in Stunden'],[650]];
+const EV=[[330],[27],[88],[2007],[11000],[32],[384400],[1969],[83,'in Millionen'],[40075],[8849],[1998],[8,'in Minuten'],[11],[54],[206],[5,'in Litern'],[7000],[21000],[11.8,'in Millionen'],[122],[14,'in Stunden'],[650]];
 const MAJ=[['Pizza','Burger'],['Strand','Berge'],['Hund','Katze'],['Sommer','Winter'],['Kaffee','Tee'],['Serie auf dem Sofa','Kino'],['Früh aufstehen','Lange aufbleiben'],['Fliegen können','Unsichtbar sein'],['Süß','Salzig'],['Stadt','Land'],['Party','Gemütlicher Abend'],['Nie wieder Musik','Nie wieder Filme'],['Zeitreise in die Vergangenheit','Zeitreise in die Zukunft'],['Immer 10 Minuten zu spät','Immer 20 Minuten zu früh'],['Morgens duschen','Abends duschen'],['Fritten mit Ketchup','Fritten mit Mayo'],['Schreiben','Anrufen'],['Ein Jahr ohne Handy','Ein Jahr ohne Süßes'],['Achterbahn','Riesenrad'],['Gedanken lesen','Teleportieren'],['Schokolade','Chips'],['Reich und unbekannt','Berühmt und pleite'],['Zelten','Hotel'],['Fußball schauen','Selbst spielen'],['Frühstück','Abendessen'],['Nur noch flüstern','Nur noch schreien'],['Zombie-Apokalypse','Alien-Invasion'],['Weihnachten','Geburtstag'],['Eis im Winter','Suppe im Sommer'],['Mit Haien schwimmen','Mit Spinnen schlafen'],['Bus','Fahrrad'],['Konzert','Festival'],['Nie mehr frieren','Nie mehr schwitzen'],['Für immer 16','Für immer 30'],['Ein Drache als Haustier','Ein Einhorn als Haustier']];
 const TF=[['Ein Oktopus hat drei Herzen.',1],['Die Chinesische Mauer ist vom Mond aus mit bloßem Auge zu sehen.',0],['Bananen sind botanisch gesehen Beeren.',1],['Erdbeeren sind botanisch gesehen Beeren.',0],['Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.',1],['Goldfische haben nur ein Gedächtnis von drei Sekunden.',0],['Der Eiffelturm wird im Sommer durch die Hitze ein paar Zentimeter größer.',1],['Ein Blitz schlägt nie zweimal an derselben Stelle ein.',0],['Echter Honig kann Tausende Jahre haltbar sein.',1],['Menschen nutzen nur 10 Prozent ihres Gehirns.',0],['Haie gab es schon vor den ersten Bäumen.',1],['Australien ist breiter als der Mond.',1],['Fledermäuse sind blind.',0],['Tomaten sind botanisch gesehen Früchte.',1],['Das Nationaltier von Schottland ist das Einhorn.',1],['Belgien hat drei Amtssprachen.',1],['Pinguine leben am Nordpol.',0],['Ein Jahr auf dem Mars dauert länger als ein Jahr auf der Erde.',1],['Kamele speichern Wasser in ihren Höckern.',0],['Elefanten können nicht springen.',1],['Diamanten bestehen aus Kohlenstoff.',1],['Spinnen sind Insekten.',0],['Wale sind Fische.',0],['Die Sonne ist ein Stern.',1],['Der Rhein fließt durch Belgien.',0],['Auf dem Mount Everest kocht Wasser schon unter 100 Grad.',1],['Einstein bekam den Nobelpreis für die Relativitätstheorie.',0],['Die Freiheitsstatue war ein Geschenk aus Frankreich.',1],['Bei Seepferdchen bekommen die Männchen die Babys.',1],['Wikinger trugen Helme mit Hörnern.',0],['Ameisen können ein Vielfaches ihres eigenen Gewichts tragen.',1],['Napoleon war für seine Zeit außergewöhnlich klein.',0],['Ein Marathon ist 42,195 Kilometer lang.',1],['Gold ist bei Raumtemperatur flüssig.',0],['Der Pazifik ist der größte Ozean der Erde.',1],['Hühner stammen von Dinosauriern ab.',1],['Ein Schaltjahr hat 365 Tage.',0],['Kiwis (die Vögel) können nicht fliegen.',1]];
-const SAME=['Etwas Gelbes','Ein Tier mit vier Beinen','Eine Pizzasorte','Ein Land in Europa','Etwas, das man am Strand findet','Ein Superheld','Eine Farbe','Ein Getränk','Etwas im Kühlschrank','Ein Beruf','Eine Sportart','Ein Musikinstrument','Ein Obst','Etwas, das man im Winter braucht','Ein Disney-Film','Ein Körperteil','Etwas Rundes','Eine Stadt in Belgien','Ein Haustier','Etwas für die Schule','Ein Gemüse','Ein Fahrzeug','Etwas Süßes','Ein Wochentag','Etwas, das laut ist','Ein Videospiel','Etwas in der Küche','Ein Märchen','Eine Automarke','Etwas, wovor viele Angst haben','Ein Eissorte','Etwas, das man im Bad findet','Ein Wort, das mit Z anfängt','Etwas Grünes','Ein Planet'];
+const SAME=['Etwas Gelbes','Ein Tier mit vier Beinen','Eine Pizzasorte','Ein Land in Europa','Etwas, das man am Strand findet','Ein Superheld','Eine Farbe','Ein Getränk','Etwas im Kühlschrank','Ein Beruf','Eine Sportart','Ein Musikinstrument','Ein Obst','Etwas, das man im Winter braucht','Ein Disney-Film','Ein Körperteil','Etwas Rundes','Eine Stadt in Belgien','Ein Haustier','Etwas für die Schule','Ein Gemüse','Ein Fahrzeug','Etwas Süßes','Ein Wochentag','Etwas, das laut ist','Ein Videospiel','Etwas in der Küche','Ein Märchen','Eine Automarke','Etwas, wovor viele Angst haben','Eine Eissorte','Etwas, das man im Bad findet','Ein Wort, das mit Z anfängt','Etwas Grünes','Ein Planet'];
 const SLFC=['Stadt','Land','Fluss','Tier','Name','Beruf'],SLFL='ABDEFGHIKLMNOPRSTUW';
 const SPY={
 'Orte':['Strand','Krankenhaus','Schule','Flughafen','Kino','Supermarkt','Zoo','Schwimmbad','Bahnhof','Restaurant','Fitnessstudio','Bibliothek','Friseursalon','Zahnarztpraxis','Campingplatz','Freizeitpark','Polizeiwache','Weihnachtsmarkt','Bäckerei','Skipiste'],
@@ -235,6 +235,37 @@ const WORDS=[...new Set([...Object.values(SPY).flat(),...EXTRA])];
 
 const WHO=['im Zombie-Film als Erstes sterben?','aus Versehen eine Nachricht an die falsche Person schicken?','irgendwann berühmt werden?','auf einer einsamen Insel am längsten überleben?','beim Kochen die Küche abfackeln?','24 Stunden ohne Handy nicht aushalten?','einen Lottogewinn in einer Woche verprassen?','beim Horrorfilm am lautesten schreien?','einen Promi heiraten?','beim Karaoke das Mikro nicht mehr hergeben?','sich in der eigenen Stadt verlaufen?','auf der Party als Erstes einschlafen?','ein Jahr lang nur Pizza essen?','bei einer Quizshow eine Million gewinnen?','den Geburtstag des besten Freundes vergessen?','ein Tattoo bereuen?','um 3 Uhr nachts Essen bestellen?','bei jeder Wette mitmachen?','Präsident oder Präsidentin werden?','bei einem Disney-Film heimlich weinen?','mit Tieren reden, als wären es Menschen?','im Urlaub den Flug verpassen?','eine Spinne mit bloßen Händen rausbringen?','die meisten Tabs im Browser offen haben?','einen eigenen YouTube-Kanal starten?','beim Brettspiel schummeln?','für ein Konzert ans andere Ende der Welt fliegen?','den letzten Bissen nehmen, ohne zu fragen?','auf einer Hochzeit eine Rede halten, die keiner vergisst?','die Hälfte vom Einkauf vergessen?','im Restaurant das Falsche bestellen und es trotzdem essen?','ein Haustier nach einem Essen benennen?','sich für eine Party drei Stunden lang fertig machen?','einen Streit gewinnen, obwohl er im Unrecht ist?','spontan auswandern?','mitten in der Nacht das Haus putzen?','sich beim Sport verletzen, noch bevor es losgeht?','die beste Ausrede für Zuspätkommen haben?','bei einer Talentshow mitmachen?','ein Geheimnis keine fünf Minuten behalten?'];
 
+/* ---------- Zusatzdaten und endlose Fragen ---------- */
+const X=window.SPX||{};
+for(const [c,a] of Object.entries(X.q||{}))(Q[c]=Q[c]||[]).push(...a);
+(X.tf||[]).forEach(t=>TF.push(t));
+(X.est||[]).forEach(([q,a,n,v,u])=>{EST.push([q,a,n]);EV.push(u?[v,u]:[v])});
+SAME.push(...(X.same||[]));WHO.push(...(X.who||[]));MAJ.push(...(X.maj||[]));
+for(const [c,a] of Object.entries(X.spy||{}))(SPY[c]=SPY[c]||[]).push(...a);
+for(const w of [...(X.words||[]),...Object.values(X.spy||{}).flat()])if(!WORDS.includes(w))WORDS.push(w);
+const TFN=X.tfnotes||{};
+const CN=(X.countries||[]),CONT=['Europa','Asien','Afrika','Nordamerika','Südamerika','Ozeanien'];
+const ART={'Schweiz':['die','der'],'Slowakei':['die','der'],'Türkei':['die','der'],'Ukraine':['die','der'],'Mongolei':['die','der'],'USA':['die','den'],'Niederlande':['die','den Niederlanden'],'Vereinigte Arabische Emirate':['die','den Vereinigten Arabischen Emiraten'],'Philippinen':['die','den Philippinen'],'Demokratische Republik Kongo':['die','der Demokratischen Republik Kongo'],'Dominikanische Republik':['die','der Dominikanischen Republik'],'Vereinigtes Königreich':['das','dem Vereinigten Königreich']};
+const von=l=>{const a=ART[l];return a?(a[1].includes(' ')&&a[1].split(' ').length>1&&!['der','den'].includes(a[1])?a[1]:a[1]+' '+l):l},nom=l=>{const a=ART[l];return a?a[0]+' '+l:l},cap=t=>t[0].toUpperCase()+t.slice(1),pl=l=>['USA','Niederlande','Vereinigte Arabische Emirate','Philippinen'].includes(l);
+const others=(arr,right,n)=>shuf(arr.filter(x=>x!==right)).slice(0,n);
+function genCountry(){if(!CN.length)return null;const [l,h,k]=rnd(CN),pool=CN.filter(x=>x[2]===k&&k).length>=4?CN.filter(x=>x[2]===k):CN,t=Math.random();
+ if(t<0.45)return ['Was ist die Hauptstadt von '+von(l)+'?',h,...others(pool.map(x=>x[1]),h,3)];
+ if(t<0.8||!k)return [h+' ist die Hauptstadt von …',l,...others(pool.map(x=>x[0]),l,3)];
+ return ['Auf welchem Kontinent '+(pl(l)?'liegen ':'liegt ')+nom(l)+'?',k,...others(CONT,k,3)]}
+function genMath(){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),t=Math.random();let q,a;
+ if(t<0.35){const x=r(3,12),y=r(3,12);q=x+' × '+y;a=x*y}else if(t<0.6){const x=r(12,89),y=r(12,89);q=x+' + '+y;a=x+y}else if(t<0.8){const x=r(40,150),y=r(11,x-5);q=x+' − '+y;a=x-y}else{const y=r(2,12),a0=r(2,12);q=(a0*y)+' : '+y;a=a0}
+ const w=new Set();while(w.size<3){const d=a+[-10,-2,-1,1,2,10,-3,3][r(0,7)];if(d!==a&&d>=0)w.add(d)}return ['Was ist '+q+'?',String(a),...[...w].map(String)]}
+function genTF(){const [l,h,k]=rnd(CN);if(Math.random()<0.5){return Math.random()<0.5?['Die Hauptstadt von '+von(l)+' ist '+h+'.',1,'']:(()=>{const o=rnd(CN.filter(x=>x[1]!==h&&(x[2]===k||!k)));return ['Die Hauptstadt von '+von(l)+' ist '+o[1]+'.',0,'Die Hauptstadt ist '+h+'. '+o[1]+' ist die Hauptstadt von '+von(o[0])+'.']})()}
+ if(!k)return genTF();const c=Math.random()<0.5?k:rnd(CONT.filter(x=>x!==k));const lv=cap(nom(l))+(pl(l)?' liegen in ':' liegt in ');return [lv+c+'.',c===k?1:0,c===k?'':lv+k+'.']}
+if(CN.length){Q['Länder & Hauptstädte']=[];const seenQ=new Set();for(let i=0;i<400&&Q['Länder & Hauptstädte'].length<150;i++){const q=genCountry();if(!seenQ.has(q[0])){seenQ.add(q[0]);Q['Länder & Hauptstädte'].push(q)}}
+ const seenT=new Set(TF.map(t=>t[0]));for(let i=0;i<300&&seenT.size<TF.length+120;i++){const t=genTF();if(!seenT.has(t[0])){seenT.add(t[0]);TF.push(t)}}}
+Q['Kopfrechnen']=Array.from({length:60},genMath);
+/* Schon Gespieltes merken, damit nichts so schnell doppelt kommt */
+const SEEN=(()=>{try{return JSON.parse(localStorage.getItem('spieleabend-seen'))||{}}catch(e){return{}}})();
+const seenSave=()=>{try{localStorage.setItem('spieleabend-seen',JSON.stringify(SEEN))}catch(e){}};
+function seen(type,k){const a=SEEN[type]=SEEN[type]||[];a.push(k);if(a.length>4000)a.splice(0,a.length-4000);seenSave()}
+function fresh(type,arr,key,n){const s=new Set(SEEN[type]||[]);let un=arr.filter(x=>!s.has(key(x)));if(un.length<(n||1)){SEEN[type]=[];un=arr}const out=shuf(un);if(!n)return out;const pick=out.slice(0,n);pick.forEach(x=>seen(type,key(x)));return pick}
+function quizDeck(n){const cats=shuf(Object.keys(Q)),out=[];for(let i=0;i<n;i++){const c=cats[i%cats.length];const q=c==='Kopfrechnen'?genMath():fresh('quiz:'+c,Q[c],q=>q[0],1)[0];out.push([c,q])}return out}
 const ICON={
 quiz:'<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="#ffd23f" stroke="#1d1a14" stroke-width="4"/><text x="36" y="51" text-anchor="middle" font-family="Lilita One" font-size="44" fill="#1d1a14">?</text></svg>',
 spy:'<svg viewBox="0 0 72 72"><path d="M10 34h52l-6-18H16z" fill="#ffd23f"/><rect x="4" y="32" width="64" height="6" rx="3" fill="#ffd23f"/><circle cx="23" cy="50" r="10" fill="none" stroke="#ffd23f" stroke-width="5"/><circle cx="49" cy="50" r="10" fill="none" stroke="#ffd23f" stroke-width="5"/><path d="M33 50q3-4 6 0" stroke="#ffd23f" stroke-width="4" fill="none"/></svg>',
@@ -383,18 +414,18 @@ function hostStep(){const G=ON.G;if(!G)return;let ch=false;const ps=players(),k=
  if(ch)push()}
 
 function hostStart(type){const ps=players(),G={t:Date.now(),id:Math.random().toString(36).slice(2,9),type,names:{}};ps.forEach(p=>G.names[p.peer]=pname(p));ON.G=G;
- if(type==='quiz'){ON.deck=shuf(Object.entries(Q).flatMap(([c,a])=>a.map(q=>[c,q]))).slice(0,ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
- if(type==='spy'){const cat=rnd(Object.keys(SPY));G.cat=cat;G.word=rnd(SPY[cat]);G.ps=ps.map(p=>p.peer);G.spies=shuf(G.ps).slice(0,G.ps.length>=6?2:1);G.starter=rnd(G.ps);G.phase='show';G.votes={}}
- if(type==='tf'){G.type='quiz';G.sub='tf';ON.deck=shuf(TF).slice(0,ON.qn).map(([t,w])=>['Wahr oder falsch',[t,w?'Wahr':'Falsch',w?'Falsch':'Wahr']]);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
- if(type==='same'){ON.deck=shuf(SAME);G.total=Math.min(ON.qn,ON.deck.length);G.qn=0;G.sc={};sameQ()}
+ if(type==='quiz'){ON.deck=quizDeck(ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
+ if(type==='spy'){const cat=rnd(Object.keys(SPY));G.cat=cat;G.word=fresh('spy',SPY[cat],x=>x,1)[0];G.ps=ps.map(p=>p.peer);G.spies=shuf(G.ps).slice(0,G.ps.length>=6?2:1);G.starter=rnd(G.ps);G.phase='show';G.votes={}}
+ if(type==='tf'){G.type='quiz';G.sub='tf';ON.deck=fresh('tf',TF,t=>t[0],ON.qn).map(([t,w,n])=>['Wahr oder falsch',[t,w?'Wahr':'Falsch',w?'Falsch':'Wahr'],n||TFN[t]||'']);G.total=ON.deck.length;G.qn=0;G.sc={};quizQ()}
+ if(type==='same'){ON.deck=fresh('same',SAME,x=>x,ON.qn);G.total=Math.min(ON.qn,ON.deck.length);G.qn=0;G.sc={};sameQ()}
  if(type==='slf'){G.total=3;G.qn=0;G.sc={};ON.letters=shuf(SLFL.split(''));slfQ()}
  if(type==='react'){G.total=5;G.qn=0;G.sc={};reactQ()}
- if(type==='est'){ON.deck=shuf(EST.map((q,i)=>[q,EV[i]])).slice(0,ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};estQ()}
- if(type==='maj'){ON.deck=shuf(MAJ);G.cn=0;G.card=ON.deck[0];G.phase='vote';G.votes={};G.sc={}}
- if(type==='word'){const pp=shuf(ps.map(p=>p.peer));G.teams=pp.length>=4?[pp.filter((_,i)=>i%2==0),pp.filter((_,i)=>i%2==1)]:pp.map(x=>[x]);G.score=G.teams.map(()=>0);G.ti=G.teams.map(()=>0);G.team=0;G.round=1;G.rounds=pp.length>=4?3:2;G.tn=0;G.wn=0;G.dur=60;G.phase='ready';ON.wdeck=shuf(WORDS);ON.wi=0}
- if(type==='who'){ON.deck=shuf(WHO);G.cn=0;G.card=ON.deck[0];G.phase='vote';G.votes={}}
+ if(type==='est'){ON.deck=fresh('est',EST.map((q,i)=>[q,EV[i]]),x=>x[0][0],ON.qn);G.total=ON.deck.length;G.qn=0;G.sc={};estQ()}
+ if(type==='maj'){ON.deck=fresh('maj',MAJ,x=>x.join('|'));G.cn=0;G.card=ON.deck[0];seen('maj',G.card.join('|'));G.phase='vote';G.votes={};G.sc={}}
+ if(type==='word'){const pp=shuf(ps.map(p=>p.peer));G.teams=pp.length>=4?[pp.filter((_,i)=>i%2==0),pp.filter((_,i)=>i%2==1)]:pp.map(x=>[x]);G.score=G.teams.map(()=>0);G.ti=G.teams.map(()=>0);G.team=0;G.round=1;G.rounds=pp.length>=4?3:2;G.tn=0;G.wn=0;G.dur=60;G.phase='ready';ON.wdeck=fresh('word',WORDS,x=>x);ON.wi=0}
+ if(type==='who'){ON.deck=fresh('who',WHO,x=>x);G.cn=0;G.card=ON.deck[0];seen('who',G.card);G.phase='vote';G.votes={}}
  ON.act=null;ON.peek=false;pres({act:null});push()}
-function quizQ(){const G=ON.G,[c,q]=ON.deck[G.qn];G.cat=c;G.q=q[0];G.opts=G.sub==='tf'?['Wahr','Falsch']:shuf(q.slice(1));ON.right=q[1];G.ri=-1;G.ans={};G.ord=[];G.gain={};G.phase='q';G.dur=20;ON.hostEnd=Date.now()+G.dur*1000+800}
+function quizQ(){const G=ON.G,[c,q,note]=ON.deck[G.qn];ON.note=note||'';G.note='';G.cat=c;G.q=q[0];G.opts=G.sub==='tf'?['Wahr','Falsch']:shuf(q.slice(1));ON.right=q[1];G.ri=-1;G.ans={};G.ord=[];G.gain={};G.phase='q';G.dur=20;ON.hostEnd=Date.now()+G.dur*1000+800}
 function sameQ(){const G=ON.G;G.q=ON.deck[G.qn];G.ans={};G.gain={};G.phase='q'}
 const norm=x=>String(x).toLowerCase().trim().replace(/\s+/g,' ').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,'');
 function sameReveal(){const G=ON.G;G.phase='r';const c={};for(const v of Object.values(G.ans)){const k=norm(v);if(k)c[k]=(c[k]||0)+1}
@@ -413,10 +444,10 @@ function estReveal(){const G=ON.G,[txt,note,val]=ON.right;G.a=txt;G.note=note;G.
 const wExpl=G=>{const tm=G.teams[G.team]||[];return tm[G.ti[G.team]%tm.length]};
 const wTeamName=(G,i)=>G.teams.length===2?['Team Blau','Team Pink'][i]:nm(G,G.teams[i][0]);
 function wordAct(v){const G=ON.G;
- if(v==='go'&&G.phase==='ready'){G.phase='play';G.got=[];G.skip=[];G.mode=rnd(Object.keys(MODES));G.word=ON.wdeck[ON.wi++%ON.wdeck.length];G.wn++;ON.hostEnd=Date.now()+G.dur*1000+800;return}
+ if(v==='go'&&G.phase==='ready'){G.phase='play';G.got=[];G.skip=[];G.mode=rnd(Object.keys(MODES));G.word=ON.wdeck[ON.wi++%ON.wdeck.length];seen('word',G.word);G.wn++;ON.hostEnd=Date.now()+G.dur*1000+800;return}
  if(G.phase!=='play')return;if(v==='ok'){G.got.push(G.word);G.score[G.team]++}else G.skip.push(G.word);
- G.word=ON.wdeck[ON.wi++%ON.wdeck.length];G.wn++}
-function quizReveal(){const G=ON.G;G.ri=G.opts.indexOf(ON.right);G.phase='r';let first=true;
+ G.word=ON.wdeck[ON.wi++%ON.wdeck.length];seen('word',G.word);G.wn++}
+function quizReveal(){const G=ON.G;G.ri=G.opts.indexOf(ON.right);G.note=ON.note||'';G.phase='r';let first=true;
  for(const p of G.ord){const ok=G.ans[p]===G.ri;const pts=ok?(first?15:10):0;if(ok)first=false;G.gain[p]=pts;G.sc[p]=(G.sc[p]||0)+pts}
  for(const p of players())if(!(p.peer in G.sc))G.sc[p.peer]=G.sc[p.peer]||0}
 
@@ -453,7 +484,7 @@ function onGame(G){const me=myPeer(),mine=ON.act&&ON.act.g===G.id&&ON.act.k===st
   if(G.phase==='end'){const top=Object.entries(G.sc).sort((a,b)=>b[1]-a[1])[0];return `<div class="stage"><h2>${top?nm(G,top[0])+' gewinnt!':'Fertig!'}</h2>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri" data-act="oStart" data-v="${G.sub||'quiz'}">Nochmal</button>${lobbyBtn}`)}</div>`}
   if(G.phase==='q'){const done=Object.keys(G.ans).length;return `<div class="stage">${head}<div class="q">${esc(G.q)}</div>${timerHtml()}<div class="opts">${G.opts.map((o,i)=>`<button data-act="oAns" data-i="${i}" class="${mine===i?'sel':''}" ${mine!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div><p class="hint">${mine!=null?'Antwort gesendet. ':''}${done} von ${ps.length} haben geantwortet</p>${ON.G?`<button data-act="oReveal">Auflösen</button>`:''}</div>`}
   const myI=G.ans[me],g=G.gain[me]||0;
-  return `<div class="stage">${head}<h2 style="margin-top:12px">${myI==null?'Keine Antwort':g?`Richtig! +${g}`:'Leider falsch'}</h2><div class="q">${esc(G.q)}</div><div class="opts">${G.opts.map((o,i)=>`<button tabindex="-1" class="${i===G.ri?'ok':i===myI?'no':''}">${esc(o)}</button>`).join('')}</div><p class="note">Schnellste richtige Antwort: +15, sonst +10.</p>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri wide" data-act="oNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
+  return `<div class="stage">${head}<h2 style="margin-top:12px">${myI==null?'Keine Antwort':g?`Richtig! +${g}`:'Leider falsch'}</h2><div class="q">${esc(G.q)}</div><div class="opts">${G.opts.map((o,i)=>`<button tabindex="-1" class="${i===G.ri?'ok':i===myI?'no':''}">${esc(o)}</button>`).join('')}</div>${G.note?`<div class="secret" style="padding:14px;margin:14px 0 0">${esc(G.note)}</div>`:''}<p class="note">Schnellste richtige Antwort: +15, sonst +10.</p>${onRank(G,G.sc)}${hostBtns(G,`<button class="pri wide" data-act="oNext">${G.qn+1>=G.total?'Zum Ergebnis':'Nächste Frage'}</button>`)}</div>`}
  if(G.type==='spy'){
   if(!G.ps.includes(me)&&G.phase!=='reveal')return `<div class="stage"><h2>Runde läuft schon</h2><p>Du bist in der nächsten Runde dabei.</p></div>`;
   if(G.phase==='show'){const spy=G.spies.includes(me);return `<div class="stage"><h2>Dein Geheimnis</h2>${ON.peek?(spy?`<div class="secret spy"><div class="word">Du bist der Spion!</div><p>Thema: <b>${esc(G.cat)}</b>. Finde das Wort heraus, ohne aufzufliegen.</p></div>`:`<div class="secret"><p>Dein geheimes Wort</p><div class="word">${esc(G.word)}</div><p>Thema: ${esc(G.cat)}</p></div>`):`<div class="secret"><div class="word">?</div><p>Nur kurz anschauen, damit keiner mitliest.</p></div>`}<button class="${ON.peek?'':'blue'} wide" data-act="oPeek">${ON.peek?'Verstecken':'Anzeigen'}</button><p class="q" style="font-size:20px">${nm(G,G.starter)} fängt an und stellt jemandem eine Frage zum Wort.</p><p class="hint">Der Spion darf jederzeit laut raten. Liegt er richtig, gewinnt er sofort.</p>${hostBtns(G,`<button class="pri wide" data-act="oPhase" data-v="vote">Abstimmung starten</button>${lobbyBtn}`)}</div>`}
@@ -576,7 +607,7 @@ oTap(){const G=curG(),r=ON.rx;if(!G||!r||r.done)return 1;r.done=1;clearTimeout(r
 oEstReveal(){if(ON.G){estReveal();push()}return 1},
 oEstNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;estQ()}ON.act=null;push();return 1},
 oMaj(e){sendAct(stepKey(curG()),e.dataset.v)},
-oMajNext(){const G=ON.G;if(!G)return;G.cn++;G.card=ON.deck[G.cn%ON.deck.length];G.votes={};G.phase='vote';ON.act=null;push();return 1},
+oMajNext(){const G=ON.G;if(!G)return;G.cn++;G.card=ON.deck[G.cn%ON.deck.length];seen('maj',G.card.join('|'));G.votes={};G.phase='vote';ON.act=null;push();return 1},
 oWord(e){sendAct(stepKey(curG()),e.dataset.v)},
 oWNext(){const G=ON.G;if(!G)return;G.ti[G.team]++;G.team=(G.team+1)%G.teams.length;if(G.team===0)G.round++;G.tn++;G.phase=G.round>G.rounds?'end':'ready';push();return 1},
 oQn(e){ON.qn=+e.dataset.v},
@@ -587,7 +618,7 @@ oPeek(){ON.peek=!ON.peek},
 oReveal(){if(ON.G){quizReveal();push()}return 1},
 oNext(){const G=ON.G;if(!G)return;if(G.qn+1>=G.total)G.phase='end';else{G.qn++;quizQ()}ON.act=null;push();return 1},
 oPhase(e){const G=ON.G;if(!G)return;G.phase=e.dataset.v;if(G.type==='maj'&&G.phase==='reveal'){const v=Object.values(G.votes),a=v.filter(x=>x==='a').length,b=v.length-a;if(a!==b){const win=a>b?'a':'b';for(const [p,x] of Object.entries(G.votes))if(x===win)G.sc[p]=(G.sc[p]||0)+1}for(const p of players())G.sc[p.peer]=G.sc[p.peer]||0}if(G.phase==='vote')G.votes={};hostStep();push();return 1},
-oNextCard(){const G=ON.G;if(!G)return;G.cn++;G.card=ON.deck[G.cn%ON.deck.length];G.votes={};G.phase='vote';ON.act=null;push();return 1},
+oNextCard(){const G=ON.G;if(!G)return;G.cn++;G.card=ON.deck[G.cn%ON.deck.length];seen('who',G.card);G.votes={};G.phase='vote';ON.act=null;push();return 1},
 oLobby(){ON.G=null;ON.act=null;pres({game:null,act:null})},
 del(e){S.players.splice(+e.dataset.i,1);S.opt.teams=null;saveP()},
 open(e){const id=e.dataset.g;S.g=null;if(id==='online'){S.view='online';joinRoom();return}if(id==='who'){S.g={deck:shuf(WHO),i:0};S.view='who'}else S.view=id+'Setup'},
